@@ -202,7 +202,6 @@ footer {
   gap: 6px;
 }
 .tools .primary {
-  padding-bottom: var(--depth);
   line-height: 20px;
 }
 .options {

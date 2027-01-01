@@ -15,13 +15,13 @@
   --active: #fff;
   --accent: #21afe2;
   --focus: #006a9c;
-  --chip: #a5e8ff;
+  --chip: #9edfff;
   --chip-ink: #125076;
   --base: #ffd340;
-  --cool-base: #55bfe9;
-  --violet: #f0eaff;
+  --primary-face: var(--base);
+  --primary-ink: #283c56;
+  --violet: #e6deff;
   --violet-ink: #53417e;
-  --violet-base: #c991e6;
   --hover: #ffffff8c;
   --radius: 5px;
 }
@@ -39,24 +39,23 @@
   --cloud: #f4bfff;
   --surface: 13 19 46;
   --solid: #111934;
-  --active: #222e53;
+  --active: #1a2746;
   --accent: #7bbfff;
   --focus: #a9e7ff;
-  --chip: #254b74;
-  --chip-ink: #b8eaff;
+  --chip: #4868ac;
+  --chip-ink: #f6faff;
   --base: #ff91c5;
-  --cool-base: #659fda;
-  --violet: #392c59;
-  --violet-ink: #f2d8ff;
-  --violet-base: #af7ec9;
+  --primary-face: #875780;
+  --primary-ink: #fff8fd;
+  --violet: #705eaa;
+  --violet-ink: #faf8ff;
   --hover: #9fafff18;
 }
 
 .ba-theme .ba-tile {
   --face: var(--chip);
-  --under: var(--cool-base);
   --label: var(--chip-ink);
-  --depth: 3px;
+  --depth: 0px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -64,7 +63,7 @@
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  padding: 0 16px;
+  padding: 0 16px var(--depth);
   min-height: 42px;
   white-space: nowrap;
   border: none;
@@ -87,23 +86,43 @@
   background: transparent;
   pointer-events: none;
 }
-.ba-theme .ba-tile:is([aria-pressed="true"], .is-current) {
+.ba-theme
+  .ba-tile:is(
+    [aria-pressed="true"],
+    .is-current,
+    .primary:not([aria-pressed])
+  ) {
   color: var(--label);
 }
-.ba-theme .ba-tile:is([aria-pressed="true"], .is-current)::before {
+.ba-theme
+  .ba-tile:is(
+    [aria-pressed="true"],
+    .is-current,
+    .primary:not([aria-pressed])
+  )::before {
   background: var(--face);
-  box-shadow: 0 var(--depth) var(--under);
 }
 .ba-theme .ba-tile.violet,
 .ba-theme.prism .ba-tile.is-current {
   --face: var(--violet);
-  --under: var(--violet-base);
   --label: var(--violet-ink);
 }
-.ba-theme .ba-tile.is-current,
-.ba-theme.prism .ba-tile.is-current,
-.ba-theme .ba-tile.primary {
-  --under: var(--base);
+.ba-theme .ba-tile.primary,
+.ba-theme.prism .ba-tile.primary {
+  --face: var(--primary-face);
+  --label: var(--primary-ink);
+}
+/* Depth is an optional treatment, independent of selection and hue. */
+.ba-theme .ba-tile.layered {
+  --depth: 3px;
+}
+.ba-theme
+  .ba-tile.layered:is(
+    [aria-pressed="true"],
+    .is-current,
+    .primary:not([aria-pressed])
+  )::before {
+  box-shadow: 0 var(--depth) color-mix(in srgb, var(--face) 83%, #172441);
 }
 /* Only standalone signs use an angled face. Never skew the label. */
 .ba-theme .ba-tile.slice::before {
@@ -120,16 +139,25 @@
   flex: none;
   fill: currentColor;
 }
-.ba-theme button.ba-tile:hover:not([aria-pressed="true"], :disabled)::before {
+.ba-theme
+  button.ba-tile:hover:not(
+    [aria-pressed="true"],
+    :disabled,
+    .primary:not([aria-pressed])
+  )::before {
   background: var(--hover);
 }
 .ba-theme button.ba-tile:active:not(:disabled)::before {
-  inset: 2px 0 1px;
+  inset: 0;
   box-shadow: none;
   background: var(--face);
 }
 .ba-theme button.ba-tile:active:not(:disabled) {
   color: var(--label);
+}
+.ba-theme button.ba-tile.layered:active:not(:disabled)::before {
+  inset: 2px 0 1px;
+  box-shadow: none;
 }
 .ba-theme button:focus-visible {
   outline: 3px solid var(--focus);

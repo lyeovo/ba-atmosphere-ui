@@ -38,7 +38,16 @@ async function main() {
                 }))
                   if (document.body.classList.contains(name) !== on)
                     result.push(name);
-                const hue = night ? "255, 145, 197" : "255, 211, 64";
+                const primary = night
+                  ? "rgb(135, 87, 128)"
+                  : "rgb(255, 211, 64)";
+                const selected = prism
+                  ? night
+                    ? "rgb(112, 94, 170)"
+                    : "rgb(230, 222, 255)"
+                  : night
+                    ? "rgb(72, 104, 172)"
+                    : "rgb(158, 223, 255)";
                 if (document.body.scrollWidth > innerWidth)
                   result.push("overflow");
                 for (const toggle of document.querySelectorAll(
@@ -80,11 +89,18 @@ async function main() {
                     )
                       result.push("geometry");
                     if (
-                      item.matches(".is-current,.primary[aria-pressed=true]") &&
-                      (!face.boxShadow.includes(hue) ||
-                        !face.boxShadow.includes("0px 3px 0px"))
-                    )
-                      result.push("underlay " + face.boxShadow);
+                      item.matches(".is-current,.primary[aria-pressed=true]")
+                    ) {
+                      const expected = item.matches(".primary")
+                        ? primary
+                        : selected;
+                      if (
+                        face.backgroundColor !== expected ||
+                        face.boxShadow !== "none" ||
+                        face.opacity !== "1"
+                      )
+                        result.push("solid face " + face.backgroundColor);
+                    }
                   }
                 }
                 if (document.querySelector(".ba-particle"))

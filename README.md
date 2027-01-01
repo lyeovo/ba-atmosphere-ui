@@ -1,6 +1,6 @@
 # BA Atmosphere
 
-面向网页和桌面工具的 BA 风格设计规范与可运行样例。晴昼以金色点亮青蓝，星夜用粉色呼应靛紫。按钮依靠明快的色面和薄叠底表现层次，嵌套控件沿用容器的几何方向。
+面向网页和桌面工具的 BA 风格设计规范与可运行样例。晴昼用金色突出主操作，星夜用柔和的玫紫色呼应星云。选中态采用独立实色面，叠底可按需添加。
 
 ![独立斜切、嵌套圆角和流彩状态的昼夜对照](docs/components.png)
 
@@ -21,7 +21,7 @@
 ```html
 <link rel="stylesheet" href="assets/atmosphere.css">
 <div class="ba-theme">
-  <span class="ba-tile is-current slice">当前项</span>
+  <button type="button" class="ba-tile primary slice layered">开始观测</button>
   <div class="panel">
     <span class="ba-tile is-current">当前项</span>
   </div>
@@ -29,7 +29,7 @@
 </div>
 ```
 
-接入时由业务逻辑同步按钮的 `aria-pressed` 与主题。只读状态用 `.is-current`，可交互选项使用原生按钮。容器的尺寸、底色和布局由宿主负责。
+接入时由业务逻辑同步按钮的 `aria-pressed` 与主题。只读状态用 `.is-current`，可交互选项使用原生按钮。独立主操作使用 `.primary`，可分别选用 `.slice` 斜切和 `.layered` 同色叠底。容器的尺寸、底色和布局由宿主负责。
 
 可选加载 [feedback.js](assets/feedback.js)，在目标容器上加 `data-ba-feedback="click"` 开启点击涟漪与三角粒子，改为 `trail` 可叠加鼠标尾迹。移除属性即可关闭。支持系统减少动态效果设置。图标均为静态，动态 Logo 仅作设计说明。
 

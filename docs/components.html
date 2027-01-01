@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>叠色与轮廓 · BA Atmosphere</title>
+  <title>色面与轮廓 · BA Atmosphere</title>
   <link rel="stylesheet" href="../assets/atmosphere.css" />
   <style>
     * {
@@ -34,7 +34,7 @@
     }
     header::before {
       content: "";
-      background: var(--base);
+      background: var(--primary-face);
       width: 6px;
       height: 20px;
       transform: skew(-12deg);
@@ -101,19 +101,21 @@
       </header>
       <div class="grid">
         <article>
-          <h3>独立入口 · 斜切</h3>
+          <h3>主要操作 · 可选叠底</h3>
           <div class="standalone">
-            <span class="ba-tile is-current slice">当前项</span>
+            <span class="ba-tile is-current primary slice layered"
+              >开始观测</span
+            >
           </div>
         </article>
         <article>
-          <h3>嵌套选择 · 圆角</h3>
+          <h3>常规选择 · 实色</h3>
           <div class="panel">
             <b>海岸云层</b><span class="ba-tile is-current">当前项</span>
           </div>
         </article>
         <article>
-          <h3>流彩强调 · 保留叠底</h3>
+          <h3>流彩选择 · 实色</h3>
           <div class="panel ba-theme prism">
             <b>城市光谱</b><span class="ba-tile is-current">当前项</span>
           </div>
@@ -123,23 +125,25 @@
     <section class="ba-theme night">
       <header>
         <h2>星夜</h2>
-        <small>NIGHT / #FF91C5</small>
+        <small>NIGHT / #875780</small>
       </header>
       <div class="grid">
         <article>
-          <h3>独立入口 · 斜切</h3>
+          <h3>主要操作 · 可选叠底</h3>
           <div class="standalone">
-            <span class="ba-tile is-current slice">当前项</span>
+            <span class="ba-tile is-current primary slice layered"
+              >开始观测</span
+            >
           </div>
         </article>
         <article>
-          <h3>嵌套选择 · 圆角</h3>
+          <h3>常规选择 · 实色</h3>
           <div class="panel">
             <b>海岸云层</b><span class="ba-tile is-current">当前项</span>
           </div>
         </article>
         <article>
-          <h3>流彩强调 · 保留叠底</h3>
+          <h3>流彩选择 · 实色</h3>
           <div class="panel ba-theme night prism">
             <b>城市光谱</b><span class="ba-tile is-current">当前项</span>
           </div>
