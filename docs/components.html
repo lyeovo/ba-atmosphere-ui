@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>叠色与轮廓 · BA Atmosphere</title>
+  <link rel="stylesheet" href="../assets/atmosphere.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font:
+        16px "Microsoft YaHei",
+        sans-serif;
+    }
+    section {
+      padding: 32px 5vw;
+      color: var(--ink);
+      background: linear-gradient(112deg, #f3fbff, #c2e9ff);
+    }
+    section.night {
+      background: linear-gradient(112deg, #0e1633, #30255a);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+    header::before {
+      content: "";
+      background: var(--base);
+      width: 6px;
+      height: 20px;
+      transform: skew(-12deg);
+    }
+    small {
+      font:
+        600 12px Consolas,
+        monospace;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1.3fr;
+      gap: 4vw;
+    }
+    article {
+      display: grid;
+      grid-template-rows: auto 86px;
+      gap: 10px;
+    }
+    h3 {
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0;
+      color: var(--dim);
+    }
+    .panel,
+    .standalone {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px;
+    }
+    .panel {
+      background: var(--active);
+      border-radius: 9px;
+      justify-content: space-between;
+    }
+    .panel b {
+      font-size: 15px;
+    }
+    .ba-theme .ba-tile {
+      min-width: 86px;
+    }
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      article {
+        grid-template-rows: auto 68px;
+      }
+      section {
+        padding-block: 26px;
+      }
+    }
+  </style>
+  <body>
+    <section class="ba-theme">
+      <header>
+        <h2>晴昼</h2>
+        <small>DAY / #FFD340</small>
+      </header>
+      <div class="grid">
+        <article>
+          <h3>独立入口 · 斜切</h3>
+          <div class="standalone">
+            <span class="ba-tile is-current slice">当前项</span>
+          </div>
+        </article>
+        <article>
+          <h3>嵌套选择 · 圆角</h3>
+          <div class="panel">
+            <b>海岸云层</b><span class="ba-tile is-current">当前项</span>
+          </div>
+        </article>
+        <article>
+          <h3>流彩强调 · 保留叠底</h3>
+          <div class="panel ba-theme prism">
+            <b>城市光谱</b><span class="ba-tile is-current">当前项</span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="ba-theme night">
+      <header>
+        <h2>星夜</h2>
+        <small>NIGHT / #FF91C5</small>
+      </header>
+      <div class="grid">
+        <article>
+          <h3>独立入口 · 斜切</h3>
+          <div class="standalone">
+            <span class="ba-tile is-current slice">当前项</span>
+          </div>
+        </article>
+        <article>
+          <h3>嵌套选择 · 圆角</h3>
+          <div class="panel">
+            <b>海岸云层</b><span class="ba-tile is-current">当前项</span>
+          </div>
+        </article>
+        <article>
+          <h3>流彩强调 · 保留叠底</h3>
+          <div class="panel ba-theme night prism">
+            <b>城市光谱</b><span class="ba-tile is-current">当前项</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </body>
+</html>
