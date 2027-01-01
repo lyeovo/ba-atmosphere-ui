@@ -46,7 +46,7 @@ npm install --no-save --package-lock=false playwright-core@1.66.1
 node tests/check.cjs
 ```
 
-测试覆盖 5 种宽度 × 2 种昼夜 × 2 种材质 × 2 种流彩状态，并检查选择、键盘、粒子回收和减少动效模式。可设置 `BROWSER_CHANNEL=msedge` 使用本机 Edge。
+测试覆盖 7 种宽度 × 2 种昼夜 × 2 种材质 × 2 种流彩状态，并检查选择、键盘、粒子回收和减少动效模式。可设置 `BROWSER_CHANNEL=msedge` 使用本机 Edge。
 
 ## 来源与使用范围
 

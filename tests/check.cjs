@@ -14,7 +14,7 @@ async function main() {
       pathToFileURL(path.resolve(__dirname, "../index.html")).href,
     );
     let total = 0;
-    for (const width of [320, 390, 768, 851, 1440]) {
+    for (const width of [320, 390, 560, 561, 768, 851, 1440]) {
       await page.setViewportSize({ width, height: width < 400 ? 710 : 900 });
       for (const night of [false, true])
         for (const solid of [false, true])
@@ -23,7 +23,7 @@ async function main() {
             for (const [id, on] of Object.entries({ solid, prism })) {
               const button = page.locator("#" + id);
               if (
-                ((await button.getAttribute("aria-pressed")) === "true") !==
+                ((await button.getAttribute("aria-checked")) === "true") !==
                 on
               )
                 await button.click();
@@ -41,6 +41,19 @@ async function main() {
                 const hue = night ? "255, 145, 197" : "255, 211, 64";
                 if (document.body.scrollWidth > innerWidth)
                   result.push("overflow");
+                for (const toggle of document.querySelectorAll(
+                  '[role="switch"]',
+                )) {
+                  const bounds = toggle.getBoundingClientRect();
+                  if (
+                    bounds.left < 0 ||
+                    bounds.right > innerWidth ||
+                    toggle.scrollWidth > toggle.clientWidth + 1 ||
+                    toggle.getAttribute("aria-checked") !==
+                      String(document.body.classList.contains(toggle.id))
+                  )
+                    result.push(toggle.id);
+                }
                 for (const row of document.querySelectorAll(".row")) {
                   row.click();
                   if (
@@ -90,6 +103,14 @@ async function main() {
     }
     await page.locator("#day").focus();
     await page.keyboard.press("Enter");
+    assert.equal(
+      await page.locator("#day").getAttribute("aria-pressed"),
+      "true",
+    );
+    const toggle = page.getByRole("switch", { name: "流彩强调" });
+    await toggle.focus();
+    await page.keyboard.press("Space");
+    assert.equal(await toggle.getAttribute("aria-checked"), "false");
     assert.equal(
       await page.locator("#day").getAttribute("aria-pressed"),
       "true",

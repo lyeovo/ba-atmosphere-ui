@@ -47,8 +47,15 @@ for (let id of ["day", "night"])
     document.body.classList.toggle("night", id === "night");
     for (let k of ["day", "night"]) mark(byId(k), k === id);
   };
-for (let id of ["solid", "prism"])
-  byId(id).onclick = () => mark(byId(id), document.body.classList.toggle(id));
+for (const id of ["solid", "prism"]) {
+  const toggle = byId(id);
+  toggle.onclick = () => {
+    toggle.setAttribute(
+      "aria-checked",
+      String(document.body.classList.toggle(id)),
+    );
+  };
+}
 for (let row of document.querySelectorAll(".row"))
   row.onclick = () => {
     for (let other of document.querySelectorAll(".row")) {

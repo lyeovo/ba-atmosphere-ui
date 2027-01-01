@@ -189,8 +189,70 @@ footer {
   flex-wrap: wrap;
 }
 .tools {
+  gap: 32px;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.modes,
+.options,
+.option {
+  display: flex;
+  align-items: center;
+}
+.modes {
   gap: 6px;
-  flex-wrap: wrap;
+}
+.tools .primary {
+  padding-bottom: var(--depth);
+  line-height: 20px;
+}
+.options {
+  gap: 24px;
+}
+.option {
+  gap: 7px;
+  padding: 0;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--dim);
+  white-space: nowrap;
+  --switch: #267399;
+}
+.option[aria-checked="true"],
+.option:hover {
+  color: var(--ink);
+}
+.night .option {
+  --switch: #84d5ff;
+}
+#prism {
+  --switch: #8157b3;
+}
+.night #prism {
+  --switch: #e3a6ff;
+}
+.option[aria-checked="true"] .ba-icon {
+  color: var(--switch);
+}
+.track {
+  display: flex;
+  width: 30px;
+  padding: 3px;
+  margin-left: 3px;
+  border-radius: 12px;
+  background: #637b94;
+}
+.track::before {
+  content: "";
+  height: 12px;
+  width: 12px;
+  background: var(--solid);
+  border-radius: 50%;
+}
+.option[aria-checked="true"] .track {
+  justify-content: flex-end;
+  background: var(--switch);
 }
 #note {
   font-size: 14px;
@@ -252,7 +314,10 @@ footer {
     font-size: 13px;
   }
   .tools {
-    gap: 6px;
+    gap: 22px;
+  }
+  .options {
+    gap: 16px;
   }
   .wash {
     background: linear-gradient(
@@ -277,11 +342,25 @@ footer {
     gap: 5px;
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .tools {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    flex-direction: column;
+    gap: 6px;
     width: 100%;
+  }
+  .modes,
+  .options {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .option {
+    justify-content: center;
+    gap: 5px;
+  }
+  .track {
+    margin-left: 1px;
   }
   .tools .ba-tile {
     font-size: 14px;
