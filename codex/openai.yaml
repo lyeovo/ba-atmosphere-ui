@@ -1,0 +1,4 @@
+interface:
+  display_name: "BA Atmosphere UI"
+  short_description: "设计或改造 BA 风格前端，适配晴昼、星夜和移动端交互"
+  default_prompt: "用 $ba-atmosphere-ui:ba-atmosphere 改造当前页面，保留现有功能，并检查桌面和移动端效果。"

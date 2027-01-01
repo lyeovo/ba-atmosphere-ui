@@ -10,9 +10,8 @@ async function main() {
     const page = await browser.newPage({ reducedMotion: "reduce" });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(
-      pathToFileURL(path.resolve(__dirname, "../index.html")).href,
-    );
+    const sample = process.argv[2] || path.resolve(__dirname, "../index.html");
+    await page.goto(pathToFileURL(sample).href);
     let total = 0;
     for (const width of [320, 390, 560, 561, 768, 851, 1440]) {
       await page.setViewportSize({ width, height: width < 400 ? 710 : 900 });
