@@ -39,15 +39,15 @@ async function main() {
                   if (document.body.classList.contains(name) !== on)
                     result.push(name);
                 const primary = night
-                  ? "rgb(135, 87, 128)"
-                  : "rgb(255, 211, 64)";
+                  ? "rgb(101, 86, 156)"
+                  : "rgb(255, 229, 85)";
                 const selected = prism
                   ? night
-                    ? "rgb(112, 94, 170)"
+                    ? "rgb(101, 86, 156)"
                     : "rgb(230, 222, 255)"
                   : night
-                    ? "rgb(72, 104, 172)"
-                    : "rgb(158, 223, 255)";
+                    ? "rgb(57, 102, 164)"
+                    : "rgb(165, 232, 255)";
                 if (document.body.scrollWidth > innerWidth)
                   result.push("overflow");
                 for (const toggle of document.querySelectorAll(
@@ -96,10 +96,23 @@ async function main() {
                         : selected;
                       if (
                         face.backgroundColor !== expected ||
-                        face.boxShadow !== "none" ||
+                        !face.boxShadow.includes("0px 3px 0px") ||
+                        !face.backgroundImage.includes("linear-gradient") ||
                         face.opacity !== "1"
                       )
-                        result.push("solid face " + face.backgroundColor);
+                        result.push("layered face " + face.backgroundColor);
+                      if (
+                        !night &&
+                        !prism &&
+                        item.matches(".is-current") &&
+                        !face.boxShadow.includes("255, 211, 64")
+                      )
+                        result.push("missing gold selection base");
+                    } else if (
+                      face.boxShadow !== "none" ||
+                      face.backgroundImage !== "none"
+                    ) {
+                      result.push("inactive control has decoration");
                     }
                   }
                 }
@@ -131,6 +144,22 @@ async function main() {
       await page.locator("#day").getAttribute("aria-pressed"),
       "true",
     );
+    for (const control of [
+      page.locator("#day"),
+      page.locator(".row[aria-pressed=true]"),
+    ]) {
+      const tile = control.locator(".is-current");
+      const face = (await tile.count()) ? tile : control;
+      const shadow = () =>
+        face.evaluate((el) => getComputedStyle(el, "::before").boxShadow);
+      await control.hover();
+      const resting = await shadow();
+      assert.notEqual(resting, "none");
+      await page.mouse.down();
+      assert.equal(await shadow(), "none");
+      await page.mouse.up();
+      assert.equal(await shadow(), resting);
+    }
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.waitForFunction(
       () => !matchMedia("(prefers-reduced-motion: reduce)").matches,

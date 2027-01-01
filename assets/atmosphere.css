@@ -15,13 +15,20 @@
   --active: #fff;
   --accent: #21afe2;
   --focus: #006a9c;
-  --chip: #9edfff;
-  --chip-ink: #125076;
+  --chip: #a5e8ff;
+  --chip-ink: #124b70;
+  --chip-light: #ffffff52;
+  --chip-foot: #ffd340;
   --base: #ffd340;
-  --primary-face: var(--base);
-  --primary-ink: #283c56;
+  --primary-face: #ffe555;
+  --primary-ink: #273e58;
+  --primary-foot: #ffca38;
+  --primary-light: #fffbd566;
   --violet: #e6deff;
   --violet-ink: #53417e;
+  --violet-foot: #c3a5ec;
+  --violet-light: #ffffff66;
+  --lift: 0 4px 7px #163d621a;
   --hover: #ffffff8c;
   --radius: 5px;
 }
@@ -42,20 +49,30 @@
   --active: #1a2746;
   --accent: #7bbfff;
   --focus: #a9e7ff;
-  --chip: #4868ac;
+  --chip: #3966a4;
   --chip-ink: #f6faff;
+  --chip-light: #88d9ff33;
+  --chip-foot: #7593e7;
   --base: #ff91c5;
-  --primary-face: #875780;
-  --primary-ink: #fff8fd;
-  --violet: #705eaa;
+  --primary-face: var(--violet);
+  --primary-ink: var(--violet-ink);
+  --primary-light: var(--violet-light);
+  --primary-foot: var(--violet-foot);
+  --violet: #65569c;
   --violet-ink: #faf8ff;
+  --violet-foot: #da92c9;
+  --violet-light: #ffcaef30;
+  --lift: 0 5px 9px #080d254a;
   --hover: #9fafff18;
 }
 
 .ba-theme .ba-tile {
   --face: var(--chip);
   --label: var(--chip-ink);
+  --glint: var(--chip-light);
+  --foot: var(--chip-foot);
   --depth: 0px;
+  --facets: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -100,19 +117,38 @@
     .is-current,
     .primary:not([aria-pressed])
   )::before {
-  background: var(--face);
+  background-color: var(--face);
+  background-image: var(--facets);
 }
 .ba-theme .ba-tile.violet,
 .ba-theme.prism .ba-tile.is-current {
   --face: var(--violet);
   --label: var(--violet-ink);
+  --glint: var(--violet-light);
+  --foot: var(--violet-foot);
 }
 .ba-theme .ba-tile.primary,
 .ba-theme.prism .ba-tile.primary {
   --face: var(--primary-face);
   --label: var(--primary-ink);
+  --glint: var(--primary-light);
+  --foot: var(--primary-foot);
 }
-/* Depth is an optional treatment, independent of selection and hue. */
+/* Keep the two hard-edged highlights on the opaque face, behind the label. */
+.ba-theme .ba-tile.faceted {
+  --light-start: 77%;
+  --facets:
+    linear-gradient(
+      119deg,
+      transparent var(--light-start),
+      var(--glint) var(--light-start) 90%,
+      transparent 90%
+    ),
+    linear-gradient(55deg, var(--glint) 9%, transparent 9%);
+}
+.ba-theme .ba-tile.faceted:has(.ba-icon) {
+  --light-start: 81%;
+}
 .ba-theme .ba-tile.layered {
   --depth: 3px;
 }
@@ -122,7 +158,9 @@
     .is-current,
     .primary:not([aria-pressed])
   )::before {
-  box-shadow: 0 var(--depth) color-mix(in srgb, var(--face) 83%, #172441);
+  box-shadow:
+    0 var(--depth) var(--foot),
+    var(--lift);
 }
 /* Only standalone signs use an angled face. Never skew the label. */
 .ba-theme .ba-tile.slice::before {
@@ -150,14 +188,20 @@
 .ba-theme button.ba-tile:active:not(:disabled)::before {
   inset: 0;
   box-shadow: none;
-  background: var(--face);
+  background-color: var(--face);
+  background-image: var(--facets);
 }
 .ba-theme button.ba-tile:active:not(:disabled) {
   color: var(--label);
 }
-.ba-theme button.ba-tile.layered:active:not(:disabled)::before {
+.ba-theme button.ba-tile.layered:active:not(:disabled)::before,
+.ba-theme button:active:not(:disabled) .ba-tile.layered.is-current::before {
   inset: 2px 0 1px;
   box-shadow: none;
+}
+.ba-theme button.ba-tile.layered:active:not(:disabled),
+.ba-theme button:active:not(:disabled) .ba-tile.layered.is-current {
+  padding-block: 2px 1px;
 }
 .ba-theme button:focus-visible {
   outline: 3px solid var(--focus);

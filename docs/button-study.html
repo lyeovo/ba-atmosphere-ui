@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BA Atmosphere · 色面与受光实验</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font:
+        15px "Noto Sans SC",
+        "Microsoft YaHei",
+        sans-serif;
+      background: #e9f5ff;
+      color: #183858;
+    }
+    main {
+      max-width: 1090px;
+      margin: auto;
+    }
+    header,
+    section {
+      display: grid;
+      grid-template-columns: 1.15fr repeat(4, 1fr);
+      text-align: center;
+      align-items: center;
+      gap: 0 12px;
+      padding: 0 30px;
+    }
+    header {
+      height: 75px;
+      background: #eef8ff;
+      font-weight: 600;
+    }
+    header b {
+      text-align: left;
+      font:
+        700 12px Consolas,
+        monospace;
+      letter-spacing: 0.11em;
+      color: #386084;
+    }
+    header span:last-child {
+      color: #006a9c;
+    }
+    section {
+      padding-block: 18px;
+      background: #fff;
+      row-gap: 6px;
+    }
+    section.night {
+      background: #1a2746;
+      color: #eff4ff;
+    }
+    h2 {
+      font-size: 16px;
+      text-align: left;
+      margin: 0;
+      font-weight: 600;
+    }
+    small {
+      display: block;
+      margin-top: 5px;
+      font:
+        12px Consolas,
+        monospace;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+    }
+    article {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1/-1;
+      min-height: 90px;
+      align-items: center;
+    }
+    .cloud {
+      --f: #9edfff;
+      --t: #124b70;
+      --b: #ffd340;
+      --g: #a5e8ff;
+      --l: #ffffff52;
+    }
+    .gold {
+      --f: #ffd340;
+      --t: #273e58;
+      --b: #ffca38;
+      --g: #ffe555;
+      --l: #fffbd566;
+    }
+    .blue {
+      --f: #4868ac;
+      --t: #f6faff;
+      --b: #7593e7;
+      --g: #3966a4;
+      --l: #88d9ff33;
+    }
+    .violet {
+      --f: #705eaa;
+      --t: #faf8ff;
+      --b: #da92c9;
+      --g: #65569c;
+      --l: #ffcaef30;
+    }
+    button {
+      margin: auto;
+      position: relative;
+      isolation: isolate;
+      width: 106px;
+      height: 44px;
+      background: none;
+      border: 0;
+      font:
+        600 15px "Noto Sans SC",
+        "Microsoft YaHei",
+        sans-serif;
+      color: var(--t);
+      cursor: pointer;
+      padding: 0;
+      --d: 0px;
+      --foot: color-mix(in srgb, var(--f) 83%, #172441);
+    }
+    button::before,
+    button::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 var(--d);
+      border-radius: 5px;
+      z-index: -1;
+    }
+    button::before {
+      background: var(--f);
+      box-shadow: 0 var(--d) var(--foot);
+    }
+    button:nth-of-type(n + 2) {
+      --d: 3px;
+      padding-bottom: var(--d);
+    }
+    button:nth-of-type(n + 3)::after {
+      background:
+        linear-gradient(
+          119deg,
+          transparent 0 72%,
+          var(--l) 72% 85%,
+          transparent 85%
+        ),
+        linear-gradient(55deg, var(--l) 10%, transparent 10%);
+      background-size: 100% 100%;
+    }
+    button:last-child {
+      --f: var(--g);
+      --foot: var(--b);
+    }
+    button:last-child::before {
+      box-shadow:
+        0 var(--d) var(--foot),
+        0 4px 7px #163d621a;
+    }
+    .night button:last-child::before {
+      box-shadow:
+        0 var(--d) var(--foot),
+        0 5px 9px #080d254a;
+    }
+    .gold button:before,
+    .gold button:after {
+      transform: skew(-10deg);
+      border-radius: 2px;
+    }
+    button:active {
+      transform: translateY(2px);
+    }
+    button:active::before {
+      box-shadow: none;
+    }
+    button:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+    @media (max-width: 780px) {
+      header {
+        display: none;
+      }
+      section {
+        padding: 12px;
+      }
+      article {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 8px;
+        padding: 10px 0 22px;
+      }
+      h2 {
+        grid-column: 1/-1;
+      }
+      small {
+        display: inline;
+        margin-left: 12px;
+      }
+      button span {
+        position: absolute;
+        bottom: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        font-size: 11px;
+        color: #476383;
+      }
+      .night button span {
+        color: #bfcae6;
+      }
+    }
+    @media (min-width: 781px) {
+      button span {
+        display: none;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>BA / LIGHT STUDY</b><span>01　纯色面</span><span>02　加同色底</span
+      ><span>03　加斜向光片</span><span>04　调整配色与投影</span>
+    </header>
+    <section>
+      <article class="cloud">
+        <h2>晴昼 · 选择<small>04 / #A5E8FF</small></h2>
+      </article>
+      <article class="gold">
+        <h2>晴昼 · 主操作<small>04 / #FFE555</small></h2>
+      </article>
+    </section>
+    <section class="night">
+      <article class="blue">
+        <h2>星夜 · 选择<small>04 / #3966A4</small></h2>
+      </article>
+      <article class="violet">
+        <h2>星夜 · 流彩<small>04 / #65569C</small></h2>
+      </article>
+    </section>
+  </main>
+  <script>
+    for (const row of document.querySelectorAll("article")) {
+      for (const caption of [
+        "纯色面",
+        "加同色底",
+        "加斜向光片",
+        "调整配色与投影",
+      ]) {
+        const button = document.createElement("button");
+        const label = document.createElement("span");
+        label.textContent = caption;
+        button.append(label, row.matches(".gold") ? "开始观测" : "当前项");
+        button.setAttribute(
+          "aria-label",
+          row.querySelector("h2").firstChild.textContent +
+            " " +
+            caption +
+            " 按压演示",
+        );
+        row.append(button);
+      }
+    }
+  </script>
+</html>

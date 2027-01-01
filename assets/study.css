@@ -305,9 +305,10 @@ footer {
   .row b {
     font-size: 16px;
   }
-  .row .ba-tile {
+  .ba-theme .row .ba-tile {
     width: 64px;
-    padding: 0 4px;
+    padding-inline: 4px;
+    --light-start: 82%;
   }
   .row .num {
     font-size: 13px;

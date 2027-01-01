@@ -1,6 +1,6 @@
 # BA Atmosphere
 
-面向网页和桌面工具的 BA 风格设计规范与可运行样例。晴昼用金色突出主操作，星夜用柔和的玫紫色呼应星云。选中态采用独立实色面，叠底可按需添加。
+面向网页和桌面工具的 BA 风格设计规范与可运行样例。晴昼用亮金色突出主操作，选中项保留青蓝色面与金色薄边。星夜用冰蓝和淡粉光片区分不同材质。控件保留实色底，支持独立配置斜切、受光与按压深度。
 
 ![独立斜切、嵌套圆角和流彩状态的昼夜对照](docs/components.png)
 
@@ -21,15 +21,23 @@
 ```html
 <link rel="stylesheet" href="assets/atmosphere.css">
 <div class="ba-theme">
-  <button type="button" class="ba-tile primary slice layered">开始观测</button>
+  <button type="button" class="ba-tile primary slice faceted layered">开始观测</button>
   <div class="panel">
-    <span class="ba-tile is-current">当前项</span>
+    <span class="ba-tile is-current faceted layered">当前项</span>
   </div>
-  <button type="button" class="ba-tile primary" aria-pressed="true">晴昼</button>
+  <button type="button" class="ba-tile primary faceted layered" aria-pressed="true">晴昼</button>
 </div>
 ```
 
-接入时由业务逻辑同步按钮的 `aria-pressed` 与主题。只读状态用 `.is-current`，可交互选项使用原生按钮。独立主操作使用 `.primary`，可分别选用 `.slice` 斜切和 `.layered` 同色叠底。容器的尺寸、底色和布局由宿主负责。
+接入时由业务逻辑同步按钮的 `aria-pressed` 与主题。只读状态用 `.is-current`，可交互选项使用原生按钮。独立主操作使用 `.primary`。容器的尺寸、底色和布局由宿主负责。
+
+| 可选类 | 效果 | 适用位置 |
+| --- | --- | --- |
+| `.slice` | 色面斜切 10°，保留正立文字 | 独立入口，在 `.panel` 内自动恢复圆角 |
+| `.faceted` | 右侧光片和左下小三角 | 选中项与主操作，光片起点由 `--light-start` 控制 |
+| `.layered` | 3px 色底与短投影，按下时收起 | 需要按压反馈的控件 |
+
+打开[受光实验](docs/button-study.html)可以对比纯色、叠底、光片与综合色彩。实验保留设计阶段的参数，正式组件见[组件对照页](docs/components.html)。
 
 可选加载 [feedback.js](assets/feedback.js)，在目标容器上加 `data-ba-feedback="click"` 开启点击涟漪与三角粒子，改为 `trail` 可叠加鼠标尾迹。移除属性即可关闭。支持系统减少动态效果设置。图标均为静态，动态 Logo 仅作设计说明。
 
