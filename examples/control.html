@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>自控实验室 · 阶跃响应 · BA Atmosphere UI</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.5 "Noto Sans SC",
+          "Microsoft YaHei",
+          "PingFang SC",
+          sans-serif;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      button:disabled {
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #ff9a19;
+        outline-offset: 4px;
+      }
+      button:active:not(:disabled) {
+        translate: 0 2px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      small {
+        font:
+          700 12px/1.4 Consolas,
+          monospace;
+        letter-spacing: 0.13em;
+      }
+      button {
+        touch-action: manipulation;
+      }
+
+      :root {
+        --ink: #163959;
+        --blue: #0082e3;
+        --cyan: #72daff;
+        --gold: #ffda38;
+      }
+      body {
+        color: var(--ink);
+        background:
+          linear-gradient(118deg, #dff6ff 35%, transparent 35%),
+          linear-gradient(118deg, #c6ecff 69%, #abe2ff 69% 72%, #bbeaff 72%);
+        min-height: 100vh;
+      }
+      header,
+      nav,
+      .line,
+      .brand,
+      .metrics,
+      .legend,
+      .actions,
+      summary {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        background: white;
+        height: 73px;
+        justify-content: space-between;
+        padding: 0 5vw;
+        box-shadow: 0 4px 15px #134d7912;
+      }
+      .brand {
+        font-size: 22px;
+        gap: 13px;
+        font-weight: 900;
+      }
+      header small {
+        color: #416886;
+        border-left: 2px solid #cfe1ed;
+        margin-left: 8px;
+        padding-left: 18px;
+      }
+      header a {
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: bold;
+        font-size: 14px;
+      }
+      main {
+        width: min(90%, 1390px);
+        margin: auto;
+        padding: clamp(20px, 4vh, 46px) 0;
+      }
+      .line {
+        justify-content: space-between;
+        gap: 20px;
+      }
+      h1 {
+        font-size: clamp(30px, 3.2vw, 54px);
+        font-weight: 900;
+        letter-spacing: -0.045em;
+      }
+      h1 span {
+        color: var(--blue);
+        margin-right: 15px;
+        font: italic 900 1.28em Arial;
+        vertical-align: middle;
+        letter-spacing: -0.09em;
+      }
+      h1 b {
+        box-shadow: inset 0 -7px var(--gold);
+      }
+      nav {
+        gap: 5px;
+        transform: skew(-14deg);
+      }
+      nav button {
+        background: #ffffffd9;
+        font-weight: 700;
+        padding: 11px 24px;
+        min-height: 46px;
+      }
+      nav span {
+        transform: skew(14deg);
+        display: block;
+      }
+      nav [aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+        box-shadow: 0 4px var(--cyan);
+      }
+      .board {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(313px, 28%);
+        filter: drop-shadow(0 9px 15px #1e5b8418);
+      }
+      section {
+        padding: 25px 3.4% 0;
+        background: white;
+        border-radius: 7px 0 0 7px;
+        display: flex;
+        flex-direction: column;
+      }
+      section .line {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .legend {
+        gap: 14px;
+        font-size: 13px;
+        font-weight: 600;
+        flex-wrap: wrap;
+      }
+      .legend i {
+        font-style: normal;
+      }
+      .legend i:before {
+        content: "";
+        display: inline-block;
+        width: 19px;
+        margin-right: 6px;
+        vertical-align: middle;
+        border-bottom: 3px solid #0088ef;
+      }
+      .legend i:nth-child(2):before {
+        border-bottom: 2px dashed #55738c;
+      }
+      .legend #key:before {
+        border-color: #df597f;
+      }
+      h2 {
+        font-size: 21px;
+        font-weight: 850;
+      }
+      h2:before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 19px;
+        background: var(--cyan);
+        transform: skew(-18deg);
+        margin-right: 12px;
+      }
+      figure {
+        margin: 8px -5px 10px;
+        flex: 1;
+        display: grid;
+        align-items: center;
+      }
+      #plot {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .metrics {
+        margin: 0 -3.65%;
+        background: #f3faff;
+        justify-content: space-around;
+        padding: 19px 0;
+        border-radius: 0 0 0 7px;
+      }
+      .metrics div {
+        flex: 1;
+        text-align: center;
+        font-size: 13px;
+        color: #466586;
+        font-weight: 600;
+      }
+      .metrics div + div {
+        border-left: 2px solid #d5ebfa;
+      }
+      .metrics b {
+        display: block;
+        font: bold clamp(22px, 2.3vw, 38px) Arial;
+        letter-spacing: -0.035em;
+        color: var(--ink);
+        margin-top: 4px;
+      }
+      aside {
+        background:
+          linear-gradient(
+            118deg,
+            transparent 76%,
+            #fff1 76% 83%,
+            transparent 83%
+          ),
+          #153c65;
+        color: white;
+        padding: 32px clamp(22px, 2.3vw, 42px);
+        border-radius: 0 7px 7px 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      aside small {
+        color: var(--cyan);
+      }
+      aside h2 {
+        font-size: 25px;
+      }
+      aside h2:before {
+        display: none;
+      }
+      label {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      output {
+        font: bold 24px Arial;
+        color: var(--cyan);
+      }
+      input {
+        width: 100%;
+        appearance: none;
+        margin: 13px 0 0;
+        cursor: pointer;
+        min-height: 26px;
+        background: linear-gradient(
+            90deg,
+            var(--cyan) var(--fill),
+            #41688e var(--fill)
+          )
+          center/100% 7px no-repeat;
+      }
+      input::-webkit-slider-thumb {
+        appearance: none;
+        width: 18px;
+        height: 23px;
+        border-radius: 3px;
+        transform: skew(-9deg);
+        background: white;
+        box-shadow: 0 3px #72daff;
+      }
+      input::-moz-range-thumb {
+        width: 18px;
+        height: 23px;
+        border: 0;
+        border-radius: 3px;
+        transform: skew(-9deg);
+        background: white;
+        box-shadow: 0 3px #72daff;
+      }
+      @media (forced-colors: active) {
+        input {
+          appearance: auto;
+        }
+      }
+      #tip {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #e0f4ff;
+        min-height: 52px;
+      }
+      .actions {
+        gap: 10px;
+      }
+      .actions button {
+        background: #30577d;
+        transform: skew(-9deg);
+        padding: 12px 17px;
+        font-weight: bold;
+      }
+      .actions span {
+        display: block;
+        transform: skew(9deg);
+      }
+      #pin {
+        flex: 1;
+        color: #143351;
+        background:
+          linear-gradient(
+            115deg,
+            transparent 72%,
+            #fff6 72% 82%,
+            transparent 82%
+          ),
+          #ffe555;
+        box-shadow: 0 3px #ffca38;
+      }
+      #pin[aria-pressed="true"] {
+        background: #72daff;
+        box-shadow: 0 3px #32addb;
+      }
+      details {
+        margin-top: 20px;
+        background: #ffffffbd;
+        padding: 16px 26px;
+        border-left: 6px solid var(--blue);
+      }
+      summary {
+        cursor: pointer;
+        gap: 18px;
+        font-weight: 700;
+      }
+      summary small {
+        margin-left: auto;
+        color: #40627d;
+      }
+      summary:after {
+        content: "+";
+        font-size: 22px;
+      }
+      details[open] summary:after {
+        content: "−";
+      }
+      details p {
+        margin-top: 14px;
+        max-width: 70em;
+      }
+      @media (max-width: 990px) {
+        .board {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          border-radius: 0 0 7px 7px;
+        }
+        aside h2 {
+          grid-column: 1/-1;
+        }
+        section {
+          border-radius: 7px 7px 0 0;
+        }
+        main > .line {
+          align-items: start;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 570px) {
+        header {
+          height: 58px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        header small,
+        summary small {
+          display: none;
+        }
+        main {
+          width: 92%;
+          padding-top: 14px;
+        }
+        nav {
+          width: 97%;
+          align-self: center;
+        }
+        nav button {
+          padding: 9px 3px;
+          flex: 1;
+          font-size: 14px;
+        }
+        main > .line {
+          gap: 12px;
+        }
+        .board {
+          margin-top: 16px;
+        }
+        section {
+          padding-top: 14px;
+        }
+        .metrics {
+          padding-block: 11px;
+        }
+        .metrics div {
+          font-size: 11px;
+        }
+        .metrics b {
+          font-size: 19px;
+        }
+        aside {
+          display: flex;
+          gap: 16px;
+          padding: 20px;
+        }
+        aside h2,
+        h2 {
+          font-size: 18px;
+        }
+        aside .line {
+          gap: 6px;
+        }
+        .legend {
+          font-size: 11px;
+          gap: 9px;
+        }
+        #tip {
+          min-height: 0;
+        }
+        figure {
+          margin: 5px 0;
+        }
+        summary:after {
+          margin-left: auto;
+        }
+        details {
+          padding: 10px 12px;
+        }
+        summary {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="46" height="36" viewBox="0 0 46 36" aria-hidden="true">
+          <path fill="#009aff" d="M10 3H46L36 33H0Z" />
+          <path
+            d="M4 23H12L19 10 22 27 29 16H42"
+            stroke="white"
+            stroke-width="3"
+            fill="none"
+          />
+          <path d="M39 0v10M34 5h10" stroke="#ffcf00" stroke-width="3" /></svg
+        >自控实验室<small>CONTROL ENGINEERING</small>
+      </div>
+      <a href="#math" onclick="$('math').open = true">原理手册　↘</a>
+    </header>
+    <main>
+      <div class="line">
+        <h1><span>03</span>二阶系统的<b>阶跃响应</b></h1>
+        <nav aria-label="阻尼预设">
+          <button><span>欠阻尼</span></button
+          ><button><span>临界阻尼</span></button
+          ><button><span>过阻尼</span></button>
+        </nav>
+      </div>
+      <div class="board">
+        <section>
+          <div class="line">
+            <h2>时域响应</h2>
+            <div class="legend">
+              <i>当前输出</i><i>单位阶跃</i><i id="key" hidden></i>
+            </div>
+          </div>
+          <figure>
+            <svg id="plot" role="img" aria-label="二阶系统输出随时间变化"></svg>
+          </figure>
+          <div class="metrics" aria-live="polite">
+            <div>超调量<b id="overshoot"></b></div>
+            <div>峰值时间<b id="peak"></b></div>
+            <div>稳态值<b>1.00</b></div>
+          </div>
+        </section>
+        <aside>
+          <div class="line">
+            <h2>参数调节</h2>
+            <small>INPUT / 02</small>
+          </div>
+          <label for="z"
+            ><span class="line">阻尼比 ζ <output id="zval"></output></span
+            ><input id="z" type="range" min=".1" max="2" step=".01" value=".32"
+          /></label>
+          <label for="w"
+            ><span class="line">自然频率 ωₙ <output id="wval"></output></span
+            ><input id="w" type="range" min="1" max="8" step=".1" value="3.6"
+          /></label>
+          <p id="tip"></p>
+          <div class="actions">
+            <button id="pin" aria-pressed="false">
+              <span>固定曲线对比</span></button
+            ><button id="reset"><span>重置</span></button>
+          </div>
+        </aside>
+      </div>
+      <details id="math">
+        <summary>标准二阶系统的传递函数<small>THEORY　/　03.1</small></summary>
+        <p>
+          G(s) = ωₙ² / (s² + 2ζωₙs +
+          ωₙ²)。这里假设初始状态为零，输入为单位阶跃。欠阻尼时，首个峰值时间为 π
+          / (ωₙ√(1 − ζ²))，超调量为 exp(−πζ / √(1 − ζ²)) ×
+          100%。临界与过阻尼响应单调上升，没有有限的峰值时间。
+        </p>
+        <p>
+          先固定一条曲线，再只改变自然频率。观察首峰横坐标和超调量，判断哪一项只由阻尼比决定。
+        </p>
+      </details>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      let ref = null;
+      const presets = [0.32, 1, 1.65],
+        tabs = [...document.querySelectorAll("nav button")];
+      function response(t, z, w) {
+        const u = w * t;
+        if (z === 1) return 1 - (1 + u) * Math.exp(-u);
+        const a = Math.sqrt(Math.abs(1 - z * z));
+        if (z < 1)
+          return (
+            1 - Math.exp(-z * u) * (Math.cos(a * u) + (z / a) * Math.sin(a * u))
+          );
+        return (
+          1 -
+          ((z + a) * Math.exp((a - z) * u) - (z - a) * Math.exp((-a - z) * u)) /
+            (2 * a)
+        );
+      }
+      function draw() {
+        for (const slider of [$("z"), $("w")])
+          slider.style.setProperty(
+            "--fill",
+            (100 * (slider.value - slider.min)) / (slider.max - slider.min) +
+              "%",
+          );
+        const z = +$("z").value,
+          w = +$("w").value,
+          k = z < 1 ? 0 : z === 1 ? 1 : 2;
+        tabs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
+        $("zval").value = z.toFixed(2);
+        $("wval").value = w.toFixed(1) + " rad/s";
+        $("tip").textContent = [
+          "当前为欠阻尼。减小阻尼比，首峰会升高，振荡也会持续更久。",
+          "当前为临界阻尼。系统在没有超调的条件下快速接近目标。",
+          "当前为过阻尼。阻尼越大，系统接近目标所需的时间越长。",
+        ][k];
+        const a = Math.sqrt(1 - z * z),
+          tp = Math.PI / (w * a),
+          over = k ? 0 : Math.exp((-Math.PI * z) / a);
+        $("peak").textContent = k ? "—" : tp.toFixed(2) + " s";
+        $("overshoot").textContent = (over * 100).toFixed(1) + "%";
+        const svg = $("plot"),
+          W = svg.clientWidth < 500 ? 450 : 840,
+          H = W === 450 ? 320 : 382,
+          L = 44,
+          R = W - 18,
+          B = H - 39,
+          T = 25;
+        const x = (t) => L + (t / 8) * (R - L),
+          y = (v) => B - (v / 1.8) * (B - T);
+        const path = (z, w) =>
+          Array.from(
+            { length: 801 },
+            (_, i) =>
+              (i ? "L" : "M") +
+              x(i / 100).toFixed(2) +
+              " " +
+              y(response(i / 100, z, w)).toFixed(2),
+          ).join("");
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        let s =
+          '<defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#52d9ff" stop-opacity=".56"/><stop offset="1" stop-color="#e9faff" stop-opacity=".22"/></linearGradient></defs><g font-family="Arial" font-size="14" fill="#456682">';
+        for (let i = 0; i <= 8; i++)
+          s +=
+            '<path stroke="#d8e9f6" d="M' +
+            x(i) +
+            " " +
+            T +
+            "V" +
+            B +
+            '"/><text text-anchor="middle" x="' +
+            x(i) +
+            '" y="' +
+            (B + 22) +
+            '">' +
+            i +
+            "</text>";
+        for (let i = 0; i <= 7; i++)
+          s +=
+            '<path stroke="#d8e9f6" d="M' +
+            L +
+            " " +
+            y(i / 4) +
+            "H" +
+            R +
+            '"/><text text-anchor="end" x="37" y="' +
+            (y(i / 4) + 5) +
+            '">' +
+            (i / 4).toFixed(2) +
+            "</text>";
+        s +=
+          '<text x="7" y="15">y(t)</text><text x="' +
+          (R - 52) +
+          '" y="' +
+          (H - 1) +
+          '">t / s</text></g>';
+        const d = path(z, w);
+        s +=
+          '<path fill="url(#wash)" d="' +
+          d +
+          "V" +
+          B +
+          "H" +
+          L +
+          'Z"/><g fill="none"><path stroke="#4e728e" stroke-dasharray="6 5" stroke-width="2" d="M' +
+          L +
+          " " +
+          B +
+          "V" +
+          y(1) +
+          "H" +
+          R +
+          '"/>';
+        if (ref)
+          s +=
+            '<path stroke="#df597f" stroke-width="3" stroke-dasharray="7 4" d="' +
+            path(...ref) +
+            '"/>';
+        s += '<path stroke="#0086eb" stroke-width="4" d="' + d + '"/></g>';
+        if (!k && tp <= 8 && over > 0.003) {
+          const px = x(tp),
+            py = y(1 + over),
+            tx = Math.max(50, Math.min(px + 10, R - 95)),
+            ty = Math.max(1, py - 42);
+          s +=
+            '<path stroke="#009bd9" stroke-dasharray="4 4" d="M' +
+            px +
+            " " +
+            py +
+            "V" +
+            B +
+            '"/><circle cx="' +
+            px +
+            '" cy="' +
+            py +
+            '" r="7" fill="#ffcf20" stroke="#17385b" stroke-width="2"/><g transform="translate(' +
+            tx +
+            " " +
+            ty +
+            ')"><path fill="#193c60" d="M6 0H90L84 29H0Z"/><text x="45" y="20" text-anchor="middle" fill="white" font-family="Arial" font-size="15" font-weight="700">+' +
+            (over * 100).toFixed(1) +
+            "%</text></g>";
+        }
+        svg.innerHTML = s;
+        $("key").hidden = !ref;
+        $("key").textContent = ref ? "ζ " + ref[0] + " · ωₙ " + ref[1] : "";
+        $("pin").setAttribute("aria-pressed", !!ref);
+        $("pin").firstElementChild.textContent = ref
+          ? "取消对比"
+          : "固定曲线对比";
+      }
+      tabs.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            $("z").value = presets[i];
+            draw();
+          }),
+      );
+      $("z").oninput = $("w").oninput = draw;
+      $("pin").onclick = () => {
+        ref = ref ? null : [+$("z").value, +$("w").value];
+        draw();
+      };
+      $("reset").onclick = () => {
+        ref = null;
+        $("z").value = 0.32;
+        $("w").value = 3.6;
+        draw();
+      };
+      draw();
+      window.addEventListener("resize", draw);
+    </script>
+  </body>
+</html>

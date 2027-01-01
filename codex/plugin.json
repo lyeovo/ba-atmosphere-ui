@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ba-atmosphere-ui",
-  "version": "1.0.0",
+  "version": "1.1.0-beta.1",
   "license": "MIT",
   "description": "用 BA Atmosphere UI 设计、改造和评审前端界面，提供晴昼与星夜主题、分层控件和可选的指针反馈。",
   "author": { "name": "lyeovo" },

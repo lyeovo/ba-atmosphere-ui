@@ -10,6 +10,17 @@ An unofficial Blue Archive–inspired UI study with reusable CSS, an offline day
 | --- | --- |
 | ![晴昼的任务列表与海岸城市场景](docs/day.png) | ![星夜流彩模式下的任务列表与控制栏](docs/night.png) |
 
+## 三种构图实验
+
+下载后打开 [examples/index.html](examples/index.html) 比较三个独立页面。每个案例只需一个 HTML 文件，可单独复制到本地打开，所有数据在浏览器内处理。
+
+| [自控实验室](examples/control.html) | [放课后摄影部](examples/club.html) | [星港速递](examples/orbit.html) |
+| --- | --- | --- |
+| ![响应曲线和参数台](docs/control.png) | ![活动海报与集合票](docs/club.png) | ![夜间星图和派送单](docs/orbit.png) |
+| 固定曲线后改变阻尼与频率 | 选择示例场次，导出本地 PNG 票根 | 从航图选择站点，模拟派送和重置 |
+
+设计方法见[从任务决定构图](docs/design.md)。三个案例都使用独立排布，场次、航程和物资均为演示数据。实验室计算标准二阶系统的单位阶跃响应，图像展示前 8 秒，指标按理论公式计算。
+
 ## 先看效果
 
 下载 ZIP 并完整解压，或运行以下命令获取源码。
@@ -100,6 +111,7 @@ cd ba-atmosphere-ui
 ```sh
 npm install --no-save --package-lock=false playwright-core@1.66.1
 node tests/check.cjs
+node tests/examples.cjs
 ```
 
 [测试脚本](https://github.com/lyeovo/ba-atmosphere-ui/blob/main/tests/check.cjs)覆盖 320、390、560、561、768、851 和 1440 像素宽度，组合昼夜、实色和流彩共 56 种布局，另检查键盘、按钮按压、减少动效和粒子清理。可用环境变量 `BROWSER_CHANNEL=msedge` 指定本机 Edge。窄屏采用浏览器视口测试，未做全机型或完整无障碍认证。

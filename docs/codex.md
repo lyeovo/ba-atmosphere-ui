@@ -21,7 +21,7 @@
 python codex/build.py
 ```
 
-脚本只依赖标准库，将清单中的文件打包到 `dist/ba-atmosphere-ui-1.0.0.zip`。版本来自 [plugin.json](https://github.com/lyeovo/ba-atmosphere-ui/blob/main/codex/plugin.json)。源码 ZIP 和插件 ZIP 结构不同，需要先解压源码再执行打包脚本。
+脚本只依赖标准库，将清单中的文件打包到 `dist/ba-atmosphere-ui-<版本>.zip`。实际路径见命令输出，版本来自 [plugin.json](https://github.com/lyeovo/ba-atmosphere-ui/blob/main/codex/plugin.json)。源码 ZIP 和插件 ZIP 结构不同，需要先解压源码再执行打包脚本。
 
 将生成的插件 ZIP 解压到准备长期保留的目录。以下两个路径应同时存在，注意有些文件管理器默认隐藏以点开头的目录。
 

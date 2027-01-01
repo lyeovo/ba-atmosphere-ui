@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>放课后摄影部 · 春日开放周 · BA Atmosphere UI</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.5 "Noto Sans SC",
+          "Microsoft YaHei",
+          "PingFang SC",
+          sans-serif;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      button:disabled {
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #ff9a19;
+        outline-offset: 4px;
+      }
+      button:active:not(:disabled) {
+        translate: 0 2px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      small {
+        font:
+          700 12px/1.4 Consolas,
+          monospace;
+        letter-spacing: 0.13em;
+      }
+      button {
+        touch-action: manipulation;
+      }
+
+      :root {
+        --ink: #15385b;
+        --azure: #0089ee;
+        --sky: #74e3ff;
+        --sun: #ffe444;
+        --pop: #ff646f;
+      }
+      body {
+        background: #eefaff;
+        color: var(--ink);
+      }
+      main {
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: 57% 43%;
+        position: relative;
+        overflow: hidden;
+      }
+      .poster {
+        isolation: isolate;
+        position: relative;
+        background: linear-gradient(
+          124deg,
+          #0097f0 0 21%,
+          #0082e7 21% 51%,
+          #0073d8 51% 55%,
+          #0084e7 55%
+        );
+        color: white;
+        min-height: 760px;
+        overflow: hidden;
+      }
+      .poster:before {
+        position: absolute;
+        content: "";
+        z-index: -1;
+        inset: 0;
+        background: radial-gradient(#fff6 1px, transparent 1.2px) 0 0/9px 9px;
+        mask-image: linear-gradient(140deg, transparent 54%, black);
+      }
+      .mark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 900;
+        font-size: 20px;
+      }
+      .mark svg {
+        width: 48px;
+      }
+      .poster > .mark {
+        position: absolute;
+        top: 5%;
+        left: 8%;
+        z-index: 2;
+      }
+      .hero {
+        position: absolute;
+        top: 16%;
+        left: 7%;
+        z-index: 1;
+        transform: rotate(-6deg);
+        pointer-events: none;
+      }
+      h1 {
+        font-size: clamp(66px, 7.4vw, 132px);
+        line-height: 1.01;
+        font-weight: 1000;
+        letter-spacing: -0.07em;
+        text-shadow: 4px 6px #0c5da9;
+      }
+      h1 span {
+        color: var(--sun);
+        font-style: italic;
+      }
+      .hero small {
+        display: inline-block;
+        background: var(--ink);
+        padding: 6px 16px;
+        letter-spacing: 0.19em;
+        margin: 17px 0 0 5px;
+        font-size: 13px;
+      }
+      .art {
+        width: 96%;
+        position: absolute;
+        right: -2%;
+        bottom: 7%;
+        max-height: 72%;
+      }
+      .film {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: #163957;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 23px 7%;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .film:before,
+      .film:after,
+      .stub:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 5px;
+        height: 7px;
+        background: repeating-linear-gradient(
+          90deg,
+          transparent 0 10px,
+          #c9f5ff 10px 21px
+        );
+      }
+      .film:after {
+        bottom: 5px;
+        top: auto;
+      }
+      .film strong {
+        font: italic 900 19px Arial;
+        color: var(--sun);
+      }
+      .agenda {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 45px clamp(30px, 4.2vw, 85px);
+        background:
+          radial-gradient(circle at 100% 0, #d3f4ff 0 19%, transparent 19.1%),
+          #f6fcff;
+      }
+      .sub {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #087cc1;
+      }
+      .sub:before {
+        content: "";
+        width: 32px;
+        height: 7px;
+        background: repeating-linear-gradient(
+          115deg,
+          var(--azure) 0 4px,
+          transparent 4px 7px
+        );
+      }
+      h2 {
+        font-size: clamp(32px, 3vw, 52px);
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        margin-top: 6px;
+      }
+      h2 span {
+        background: linear-gradient(
+          transparent 72%,
+          var(--sun) 72% 91%,
+          transparent 91%
+        );
+      }
+      .intro {
+        color: #446583;
+        margin: 8px 0 25px;
+        line-height: 1.8;
+        font-size: 15px;
+        text-wrap: pretty;
+      }
+      #shows {
+        display: grid;
+        gap: 10px;
+      }
+      .slot {
+        display: grid;
+        grid-template-columns: 72px 1fr 25px;
+        align-items: center;
+        text-align: left;
+        position: relative;
+        isolation: isolate;
+        gap: 16px;
+        padding: 16px 18px;
+      }
+      .slot:before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: white;
+        transform: skew(-6deg);
+        border-radius: 4px;
+        box-shadow: 0 4px 10px #1a5e9120;
+      }
+      .slot[aria-pressed="true"]:before {
+        background:
+          linear-gradient(
+            113deg,
+            transparent 77%,
+            #ffffff59 77% 85%,
+            transparent 85%
+          ),
+          var(--sky);
+        box-shadow:
+          -6px 0 var(--azure),
+          0 3px var(--sun);
+      }
+      .slot:hover:before {
+        filter: brightness(0.97);
+      }
+      .slot strong {
+        font: italic 900 25px Arial;
+        color: #0064a6;
+        letter-spacing: -0.04em;
+      }
+      .slot b {
+        font-size: 18px;
+      }
+      .slot em {
+        display: block;
+        font-size: 13px;
+        color: #34516b;
+        font-style: normal;
+        margin-top: 4px;
+      }
+      .slot i {
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-weight: bold;
+        color: white;
+        background: #d9ebf4;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+      }
+      .slot[aria-pressed="true"] i {
+        background: var(--ink);
+      }
+      .ticket {
+        margin-top: 34px;
+        background: #fff;
+        filter: drop-shadow(0 6px 12px #1639551a);
+        display: grid;
+        grid-template-columns: 1fr 70px;
+        position: relative;
+      }
+      .details {
+        padding: 20px 24px;
+        border-top: 6px solid var(--ink);
+      }
+      .details small {
+        color: #467390;
+      }
+      .details b {
+        display: block;
+        font-size: 20px;
+        margin: 8px 0 4px;
+      }
+      #place {
+        font-size: 14px;
+        color: #395775;
+      }
+      .stub {
+        background: var(--sun);
+        display: grid;
+        place-items: center;
+        position: relative;
+        border-left: 2px dashed #17385b4d;
+      }
+      .stub:before {
+        inset: 11px 10px;
+        height: 35px;
+        transform: rotate(180deg);
+        background: repeating-linear-gradient(
+          90deg,
+          var(--ink) 0 2px,
+          transparent 2px 4px,
+          var(--ink) 4px 5px,
+          transparent 5px 7px,
+          var(--ink) 7px 11px,
+          transparent 11px 13px
+        );
+      }
+      .stub strong {
+        font: 900 24px Arial;
+        margin-top: 46px;
+      }
+      .stub:after {
+        content: "";
+        position: absolute;
+        inset: -7px auto auto -8px;
+        width: 14px;
+        height: 14px;
+        border-radius: 100%;
+        background: #f6fcff;
+      }
+      #save {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background:
+          linear-gradient(
+            120deg,
+            transparent 69%,
+            #ffffff24 69% 80%,
+            transparent 80%
+          ),
+          var(--ink);
+        color: #fff;
+        font-size: 17px;
+        font-weight: bold;
+        min-height: 55px;
+        width: 100%;
+        margin-top: 16px;
+        box-shadow: 0 4px #55dafa;
+      }
+      #save:hover {
+        background-color: #005c9b;
+      }
+      #status {
+        font-size: 12px;
+        text-align: center;
+        color: #516d83;
+        margin-top: 13px;
+      }
+      @media (min-width: 1700px) {
+        .art {
+          width: 85%;
+        }
+      }
+      @media (max-width: 1080px) {
+        main {
+          grid-template-columns: 50% 50%;
+        }
+        .slot {
+          gap: 8px;
+        }
+        .agenda {
+          padding: 38px 28px;
+        }
+        .art {
+          width: 110%;
+          max-width: none;
+        }
+        .hero {
+          top: 19%;
+        }
+        .hero small {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 810px) {
+        main {
+          display: block;
+        }
+        .poster {
+          min-height: 0;
+          height: clamp(340px, 82vw, 480px);
+        }
+        .art {
+          width: 70%;
+          max-height: 88%;
+          bottom: 0;
+          right: -6%;
+        }
+        .hero {
+          top: 29%;
+          left: 5%;
+        }
+        h1 {
+          font-size: clamp(41px, 9.8vw, 72px);
+        }
+        .hero small {
+          font-size: 9px;
+          padding: 5px 7px;
+          letter-spacing: 0.09em;
+        }
+        .film {
+          padding: 13px 5%;
+        }
+        .film:before,
+        .film:after {
+          height: 4px;
+        }
+        .film strong {
+          font-size: 14px;
+        }
+        .film small {
+          font-size: 10px;
+        }
+        .poster > .mark {
+          font-size: 16px;
+          left: 5%;
+        }
+        .mark svg {
+          width: 38px;
+        }
+        .agenda {
+          padding: 28px 6vw 40px;
+        }
+        .slot b {
+          font-size: 16px;
+        }
+        .slot strong {
+          font-size: 20px;
+        }
+        .slot {
+          grid-template-columns: 54px 1fr 22px;
+          padding: 14px 10px;
+        }
+        .details {
+          padding: 12px;
+        }
+        .ticket {
+          grid-template-columns: 1fr 54px;
+        }
+        .details b {
+          font-size: 17px;
+        }
+        .stub strong {
+          font-size: 18px;
+        }
+        .details small {
+          font-size: 10px;
+        }
+        .intro {
+          font-size: 14px;
+          margin: 5px 0 16px;
+        }
+        .ticket {
+          margin-top: 22px;
+        }
+        .hero small {
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="poster">
+        <div class="mark">
+          <svg viewBox="0 0 52 36" aria-hidden="true">
+            <path fill="white" d="M9 4H51L42 33H0Z" />
+            <circle cx="25" cy="18" r="11" fill="#0085ed" />
+            <path d="M16 21 24 12 28 16 32 14 35 21Z" fill="white" />
+            <path
+              d="M41 0 43 5 49 7 43 9 41 14 39 9 33 7 39 5Z"
+              fill="#ffe444"
+            /></svg
+          >放课后摄影部
+        </div>
+        <div class="hero">
+          <h1>把春天<br /><span>拍下来！</span></h1>
+          <small>SPRING PHOTO WALK　/　04</small>
+        </div>
+        <svg
+          class="art"
+          viewBox="0 0 740 630"
+          role="img"
+          aria-label="挂着珊瑚红肩带的蓝白相机和一张樱花相纸"
+        >
+          <defs>
+            <pattern
+              id="dots"
+              width="9"
+              height="9"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="4" cy="4" r="2" fill="#fff" opacity=".42" />
+            </pattern>
+            <path id="star" d="M0-25Q4-4 20 0Q4 4 0 25Q-4 4-20 0Q-4-4 0-25" />
+            <g id="blossom" fill="#ffbdce">
+              <path id="petal" d="M0 0Q-24-13-8-30L0-25 8-30Q22-12 0 0" />
+              <use href="#petal" transform="rotate(72)" />
+              <use href="#petal" transform="rotate(144)" />
+              <use href="#petal" transform="rotate(216)" />
+              <use href="#petal" transform="rotate(288)" />
+              <circle r="6" fill="#fff49b" />
+            </g>
+          </defs>
+          <circle cx="472" cy="365" r="244" fill="#73e4ff" />
+          <circle
+            cx="472"
+            cy="365"
+            r="257"
+            fill="none"
+            stroke="white"
+            stroke-width="2"
+            stroke-dasharray="360 16 6 20"
+          />
+          <circle cx="472" cy="365" r="220" fill="url(#dots)" />
+          <path d="M-30 510 790 216" stroke="#ffe444" stroke-width="25" />
+          <path d="M-30 491 790 197" stroke="white" stroke-width="3" />
+          <g transform="rotate(-14 182 411)">
+            <rect
+              x="65"
+              y="323"
+              width="205"
+              height="233"
+              fill="#17437b"
+              opacity=".35"
+            />
+            <rect x="58" y="313" width="205" height="233" fill="#fff" />
+            <rect x="69" y="325" width="183" height="176" fill="#43c7ff" />
+            <path d="M69 466Q110 440 163 466T252 448V501H69" fill="#daf7ff" />
+            <path
+              d="M69 490 155 416 124 353M155 416 206 368"
+              stroke="#234d79"
+              stroke-width="6"
+              fill="none"
+            />
+            <use href="#blossom" x="129" y="373" />
+            <use href="#blossom" x="171" y="408" />
+            <use href="#blossom" x="100" y="438" />
+            <use href="#blossom" x="211" y="358" />
+            <text
+              x="80"
+              y="530"
+              font-family="monospace"
+              font-weight="bold"
+              font-size="15"
+              fill="#234969"
+            >
+              APR. / AFTER SCHOOL
+            </text>
+          </g>
+          <path
+            d="M273 352C93 435 260 652 501 567S755 296 616 158"
+            fill="none"
+            stroke="#15385b"
+            stroke-width="38"
+          />
+          <path
+            d="M273 352C93 435 260 652 501 567S755 296 616 158"
+            fill="none"
+            stroke="#ff6472"
+            stroke-width="27"
+          />
+          <path
+            d="M273 352C93 435 260 652 501 567S755 296 616 158"
+            fill="none"
+            stroke="#ffa48c"
+            stroke-width="3"
+            stroke-dasharray="9 7"
+          />
+          <g
+            transform="translate(463 365) rotate(13)"
+            stroke="#13385f"
+            stroke-width="6"
+            stroke-linejoin="round"
+          >
+            <path
+              fill="#145189"
+              d="M-195-65Q-195-93-174-93H178Q200-93 200-71V104Q200 133 174 133H-168Q-195 133-195 105Z"
+            />
+            <rect
+              x="-168"
+              y="-128"
+              width="56"
+              height="36"
+              rx="6"
+              fill="#ffe447"
+            />
+            <rect
+              x="103"
+              y="-133"
+              width="62"
+              height="49"
+              rx="4"
+              fill="#407eae"
+            />
+            <path
+              d="M117-128V-106M131-128V-106M145-128V-106"
+              stroke="#14365b"
+              stroke-width="4"
+            />
+            <path
+              fill="white"
+              d="M-205-74Q-205-105-176-105H-73L-50-146H41L72-105H176Q197-105 197-83V85Q197 113 171 113H-179Q-205 113-205 88Z"
+            />
+            <path fill="#077ec5" d="M-205-36H197V79H-205Z" />
+            <path fill="#3bcefa" d="M-199-30H191V61H-199Z" stroke="none" />
+            <path
+              d="M-199 61-138-30H-85L-145 61Z"
+              fill="#a4f1ff"
+              stroke="none"
+            />
+            <rect
+              x="-47"
+              y="-130"
+              width="85"
+              height="28"
+              rx="4"
+              fill="#8edaff"
+            />
+            <rect
+              x="110"
+              y="-87"
+              width="63"
+              height="32"
+              rx="5"
+              fill="#e9f4ff"
+            />
+            <circle cx="-163" cy="-72" r="10" fill="#ff6776" />
+            <path stroke-width="4" d="M-129-78H-78M-129-68H-96M144 92H177" />
+            <circle cx="10" cy="18" r="116" fill="#184771" />
+            <circle cy="6" r="114" fill="#d4ebf3" />
+            <circle cy="6" r="100" fill="#fff" stroke-dasharray="3 6" />
+            <circle cy="6" r="89" fill="#163a65" />
+            <circle
+              cy="6"
+              r="73"
+              fill="#1770b2"
+              stroke="#56c6f1"
+              stroke-width="3"
+            />
+            <circle cy="6" r="53" fill="#102c55" />
+            <path
+              d="M-72 2Q-20-18 34-57A72 72 0 0 0-72 2"
+              fill="#83eeff"
+              stroke="none"
+            />
+            <path
+              d="M-48 58Q7 32 69 16A71 71 0 0 1-48 58"
+              fill="#8da0ff"
+              stroke="none"
+            />
+            <ellipse
+              cx="-21"
+              cy="-22"
+              rx="20"
+              ry="13"
+              fill="#fff"
+              stroke="none"
+            />
+            <circle cx="27" cy="29" r="8" fill="#73e5ff" stroke="none" />
+          </g>
+          <g fill="#ffe444">
+            <use href="#star" x="626" y="113" />
+            <use href="#star" x="250" y="508" />
+          </g>
+          <use href="#star" x="651" y="159" fill="white" />
+          <use href="#star" x="552" y="328" fill="white" />
+          <use
+            href="#blossom"
+            transform="translate(658 517) scale(1.12) rotate(30)"
+          />
+          <use href="#blossom" transform="translate(565 95) scale(.6)" />
+          <path
+            fill="#ffbdce"
+            d="M616 564q15-43 39-21-4 17-39 21M682 205q4-35 32-32-1 23-32 32M91 300q-42 0-33-30 21-3 33 30"
+          />
+        </svg>
+        <div class="film">
+          <small>PHOTO CLUB　 /　 35 MM</small
+          ><strong id="frame">FRAME 01</strong>
+        </div>
+      </div>
+      <div class="agenda">
+        <div class="sub"><small>OPEN WEEK　/　APRIL</small></div>
+        <h2>选一场<span>春日外拍</span></h2>
+        <p class="intro">
+          从旧校舍走到海边，带上相机或手机，一起记录放学后的光。
+        </p>
+        <div id="shows" role="group" aria-label="外拍场次"></div>
+        <div class="ticket" aria-live="polite">
+          <div class="details">
+            <small>PHOTO WALK　·　集合票</small><b id="title"></b>
+            <p id="place"></p>
+          </div>
+          <div class="stub"><strong id="num"></strong></div>
+        </div>
+        <button id="save">
+          保存集合票
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"
+          >
+            <path d="M12 2V16M6 10L12 16 18 10M3 16v5h18v-5" />
+          </svg>
+        </button>
+        <p id="status" role="status">
+          社团活动示例 · 票根保存在本机，不提交报名信息
+        </p>
+      </div>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      const data = [
+        ["04.16", "寻找最后一束光", "16:30", "旧校舍 · 西侧楼梯"],
+        ["04.18", "樱花与慢快门", "15:00", "北门 · 樱花长廊"],
+        ["04.20", "海岸线的蓝调时刻", "17:45", "海滨站 · 南出口"],
+      ];
+      let current;
+      for (const [i, [day, name, hour, spot]] of data.entries()) {
+        const button = document.createElement("button");
+        button.className = "slot";
+        button.innerHTML =
+          "<strong>" +
+          day +
+          "</strong><div><b>" +
+          name +
+          "</b><em>" +
+          hour +
+          "　" +
+          spot.split(" · ")[0] +
+          '</em></div><i aria-hidden="true"></i>';
+        $("shows").append(button);
+        button.onclick = () => {
+          current = i;
+          for (const b of $("shows").children) {
+            b.setAttribute("aria-pressed", b === button);
+            b.lastChild.textContent = b === button ? "✓" : "";
+          }
+          $("title").textContent = name;
+          $("num").textContent = "0" + (i + 1);
+          $("place").textContent = day + "　" + hour + "　" + spot;
+          $("frame").textContent = "FRAME 0" + (i + 1);
+          $("status").textContent =
+            "社团活动示例 · 票根保存在本机，不提交报名信息";
+        };
+      }
+      $("shows").children[1].click();
+      $("save").onclick = () => {
+        const c = document.createElement("canvas");
+        c.width = 1200;
+        c.height = 540;
+        const ctx = c.getContext("2d");
+        const rect = (color, ...args) => {
+          ctx.fillStyle = color;
+          ctx.fillRect(...args);
+        };
+        rect("#1088e8", 0, 0, 1200, 540);
+        rect("white", 36, 36, 1128, 468);
+        rect("#ffe444", 920, 36, 244, 468);
+        rect("#17385b", 90, 110, 660, 8);
+        ctx.fillStyle = "#17385b";
+        for (const [txt, size, x, y] of [
+          ["PHOTO CLUB   /   SPRING WALK", 34, 90, 94],
+          [$("title").textContent, 72, 90, 249],
+          [$("place").textContent, 39, 90, 349],
+          ["放课后摄影部   ·   集合票   /   活动示例", 28, 90, 450],
+          [$("num").textContent, 110, 972, 250],
+        ]) {
+          ctx.font = "bold " + size + 'px "Microsoft YaHei", sans-serif';
+          ctx.fillText(txt, x, y);
+        }
+        for (let x = 956; x < 1128; x += 9)
+          rect("#17385b", x, 347, (x % 5) + 2, 92);
+        const a = document.createElement("a");
+        a.href = c.toDataURL();
+        a.download = "摄影部-" + data[current][0] + "-集合票.png";
+        a.click();
+        $("status").textContent =
+          "已生成 " + data[current][0] + " 集合票 · 请查看浏览器下载记录";
+      };
+    </script>
+  </body>
+</html>
