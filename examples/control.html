@@ -64,7 +64,7 @@
         --ink: #163959;
         --blue: #0082e3;
         --cyan: #72daff;
-        --gold: #ffda38;
+        --gold: #ffdc21;
       }
       body {
         color: var(--ink);
@@ -240,21 +240,33 @@
         margin-top: 4px;
       }
       aside {
+        --gutter: clamp(22px, 2.3vw, 42px);
         background:
           linear-gradient(
             118deg,
             transparent 76%,
-            #fff1 76% 83%,
+            #ffffff50 76% 83%,
             transparent 83%
           ),
-          #153c65;
-        color: white;
-        padding: 32px clamp(22px, 2.3vw, 42px);
+          #dcf3ff;
+        padding: 0 var(--gutter) 32px;
+        overflow: hidden;
         border-radius: 0 7px 7px 0;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         gap: 24px;
+      }
+      aside > .line {
+        color: white;
+        margin-inline: calc(-1 * var(--gutter));
+        padding: 19px var(--gutter);
+        background: linear-gradient(
+          114deg,
+          #245784 58%,
+          #286799 58% 65%,
+          #245f91 65%
+        );
       }
       aside small {
         color: var(--cyan);
@@ -272,7 +284,7 @@
       }
       output {
         font: bold 24px Arial;
-        color: var(--cyan);
+        color: #006cb5;
       }
       input {
         width: 100%;
@@ -282,8 +294,8 @@
         min-height: 26px;
         background: linear-gradient(
             90deg,
-            var(--cyan) var(--fill),
-            #41688e var(--fill)
+            var(--blue) var(--fill),
+            #b8d9ee var(--fill)
           )
           center/100% 7px no-repeat;
       }
@@ -294,7 +306,9 @@
         border-radius: 3px;
         transform: skew(-9deg);
         background: white;
-        box-shadow: 0 3px #72daff;
+        box-shadow:
+          0 3px #54bcf4,
+          0 1px 5px #14517842;
       }
       input::-moz-range-thumb {
         width: 18px;
@@ -303,7 +317,9 @@
         border-radius: 3px;
         transform: skew(-9deg);
         background: white;
-        box-shadow: 0 3px #72daff;
+        box-shadow:
+          0 3px #54bcf4,
+          0 1px 5px #14517842;
       }
       @media (forced-colors: active) {
         input {
@@ -313,14 +329,15 @@
       #tip {
         font-size: 14px;
         line-height: 1.8;
-        color: #e0f4ff;
+        color: #335578;
         min-height: 52px;
       }
       .actions {
         gap: 10px;
       }
       .actions button {
-        background: #30577d;
+        background: white;
+        box-shadow: 0 3px #b1d7ee;
         transform: skew(-9deg);
         padding: 12px 17px;
         font-weight: bold;
@@ -336,11 +353,11 @@
           linear-gradient(
             115deg,
             transparent 72%,
-            #fff6 72% 82%,
+            #fff596 72% 82%,
             transparent 82%
           ),
-          #ffe555;
-        box-shadow: 0 3px #ffca38;
+          var(--gold);
+        box-shadow: 0 3px #ffbd20;
       }
       #pin[aria-pressed="true"] {
         background: #72daff;
@@ -381,7 +398,7 @@
           grid-template-columns: 1fr 1fr;
           border-radius: 0 0 7px 7px;
         }
-        aside h2 {
+        aside > .line {
           grid-column: 1/-1;
         }
         section {
@@ -437,7 +454,8 @@
         aside {
           display: flex;
           gap: 16px;
-          padding: 20px;
+          --gutter: 20px;
+          padding-bottom: 20px;
         }
         aside h2,
         h2 {
@@ -681,7 +699,7 @@
             px +
             '" cy="' +
             py +
-            '" r="7" fill="#ffcf20" stroke="#17385b" stroke-width="2"/><g transform="translate(' +
+            '" r="7" fill="#ffdc21" stroke="#17385b" stroke-width="2"/><g transform="translate(' +
             tx +
             " " +
             ty +

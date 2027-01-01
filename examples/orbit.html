@@ -105,8 +105,16 @@
         justify-content: space-between;
       }
       header {
-        padding: 26px 5%;
+        padding: 15px 5%;
         gap: 16px;
+        background: linear-gradient(
+          110deg,
+          #21518f 0 14%,
+          #204882 14% 17%,
+          #18376a 17% 28%,
+          #142c55bd 28% 65%,
+          #1e3360ad 65%
+        );
       }
       .brand {
         font-size: 22px;
@@ -119,8 +127,9 @@
       .brand small {
         border-left: 1px solid #7fa4cc66;
         padding-left: 18px;
-        color: #a4c7e8;
+
         margin-left: 5px;
+        color: #bbd9ff;
       }
       .badge {
         color: var(--ice);
@@ -154,25 +163,17 @@
         z-index: 2;
         pointer-events: none;
       }
-      .title small {
-        color: var(--pink);
-        letter-spacing: 0.21em;
-      }
       h1 {
         font-size: clamp(34px, 3.6vw, 66px);
         font-weight: 900;
-        letter-spacing: -0.03em;
-        line-height: 1.3;
+
         margin: 6px 0 12px;
-      }
-      h1:after {
-        content: "";
-        display: inline-block;
-        width: 0.38em;
-        height: 0.38em;
-        background: var(--pink);
-        margin-left: 0.28em;
-        transform: skew(-18deg);
+        width: fit-content;
+        position: relative;
+        isolation: isolate;
+        letter-spacing: 0.01em;
+        line-height: 1.2;
+        text-shadow: 2px 3px #173e7d;
       }
       .title p {
         font-size: 14px;
@@ -194,58 +195,61 @@
         position: absolute;
         display: flex;
         align-items: center;
-        gap: 10px;
         transform: translate(-20px, -50%);
         font-size: 15px;
         text-align: left;
         white-space: nowrap;
         min-height: 46px;
         --tone: var(--ice);
+        isolation: isolate;
+        gap: 0;
       }
       .stop strong {
         position: relative;
-        width: 40px;
-        height: 40px;
         display: grid;
         place-items: center;
-        color: var(--tone);
-        font: bold 16px Arial;
+        width: 41px;
+        height: 42px;
+        font: italic 900 21px Arial;
+        color: #143359;
       }
       .stop strong:before {
         content: "";
         position: absolute;
         z-index: -1;
-        inset: 4px;
-        transform: rotate(45deg);
-        background: #14274a;
-        box-shadow: inset 0 0 0 2px var(--tone);
+        transform: skew(-12deg);
+        inset: 2px 0;
+        background:
+          linear-gradient(
+            118deg,
+            transparent 70%,
+            #ffffff66 70% 82%,
+            transparent 82%
+          ),
+          var(--tone);
+        border-radius: 3px;
+        box-shadow: 0 3px #389bdf;
       }
       .stop span {
-        font-weight: bold;
-        text-shadow: 0 2px 4px #08102d;
+        font-weight: 700;
+        background: #1f406f;
+        box-shadow: 0 3px #101f43;
+        padding: 4px 14px 4px 16px;
+        margin-left: -7px;
+        z-index: -2;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+        font-size: 14px;
+        line-height: 1.25;
       }
       .stop small {
         display: block;
         color: var(--tone);
+        font-weight: 600;
+        letter-spacing: 0.05em;
         font-size: 11px;
-      }
-      .stop:hover strong:before {
-        background: #365c86;
       }
       .stop[aria-pressed="true"] {
         --tone: var(--pink);
-      }
-      .stop[aria-pressed="true"] strong {
-        color: #271833;
-      }
-      .stop[aria-pressed="true"] strong:before {
-        background: var(--pink);
-        box-shadow:
-          0 0 0 5px #ffb4de24,
-          0 0 30px #ff67b0ab;
-      }
-      .stop[aria-pressed="true"] span {
-        color: var(--pink);
       }
       .origin {
         position: absolute;
@@ -256,43 +260,25 @@
         font-size: 14px;
         font-weight: 700;
         letter-spacing: 0.08em;
-        background: #061333c4;
+
         padding: 4px 13px;
+        background: #193f75;
+        color: #e2faff;
+        clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+        padding-inline: 19px;
       }
       aside {
         width: 26%;
         margin-left: -4%;
         position: relative;
-        background: #142344f7;
+        background: #192e53;
         box-shadow: 0 18px 50px #0308205c;
         border-radius: 6px;
-        padding: 26px clamp(22px, 2.1vw, 38px);
-      }
-      aside:before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 5px;
-        background: linear-gradient(
-          110deg,
-          var(--ice) 0 27%,
-          transparent 27% 28%,
-          var(--ice) 28% 30%,
-          transparent 30%
-        );
+        --pad: clamp(22px, 2.1vw, 38px);
+        padding: 26px var(--pad);
       }
       aside small {
-        color: #afc9ef;
-      }
-      #code {
-        color: var(--pink);
-        font: italic bold 29px Arial;
-      }
-      h2 {
-        font-size: clamp(24px, 2vw, 35px);
-        margin: 6px 0;
+        color: #c1dbff;
       }
       #description {
         font-size: 14px;
@@ -302,11 +288,13 @@
       }
       .payload {
         gap: 14px;
-        background: #22375d;
+
         margin: 21px -10px;
         padding: 14px;
         position: relative;
         overflow: hidden;
+        background: #2a4775;
+        border-radius: 4px;
       }
       .payload:after {
         content: "";
@@ -343,18 +331,10 @@
         color: var(--ice);
         display: block;
         margin: 4px 0 0;
+        font-style: italic;
       }
       #launch {
         display: block;
-        background:
-          linear-gradient(
-            118deg,
-            transparent 73%,
-            #fff4 73% 81%,
-            transparent 81%
-          ),
-          #ffa4dc;
-        box-shadow: 0 4px #c86faa;
         transform: skew(-8deg);
         color: #281e45;
         font-size: 18px;
@@ -362,6 +342,15 @@
         margin: 24px auto 4px;
         width: 96%;
         padding: 13px 0;
+        background:
+          linear-gradient(
+            118deg,
+            transparent 73%,
+            #ffd4e9 73% 81%,
+            transparent 81%
+          ),
+          #ffabd3;
+        box-shadow: 0 4px #db709b;
       }
       #launch span {
         display: block;
@@ -377,9 +366,9 @@
       }
       footer {
         padding: 20px 5%;
-        background: #08142de8;
-        border-top: 1px solid #7cc8ff35;
+
         gap: 20px;
+        background: #13294c;
       }
       .status {
         gap: 17px;
@@ -397,23 +386,140 @@
       .progress i {
         width: 42px;
         transform: skew(-20deg);
-        background: #273c5b;
-        height: 9px;
+        height: 12px;
+        background: #354f7c;
       }
       .progress i.done {
         background: var(--ice);
       }
       #reset {
-        color: #a9c6e9;
         font-size: 14px;
         font-weight: bold;
         padding: 10px;
+        background: #284776;
+        color: #eaf9ff;
+        transform: skew(-9deg);
+        padding-inline: 17px;
       }
       #reset:hover {
         color: white;
       }
       #parcel {
         filter: drop-shadow(0 0 6px #fff);
+      }
+      .destination {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 21px var(--pad) 18px;
+        margin: -26px calc(-1 * var(--pad)) 16px;
+        border-radius: 6px 6px 0 0;
+        background: linear-gradient(
+          114deg,
+          #205294 16%,
+          #265dab 16% 24%,
+          #205294 24%
+        );
+      }
+      .scene {
+        position: absolute;
+        z-index: -1;
+        right: 0;
+        top: 0;
+        height: 100%;
+        width: auto;
+        max-width: 53%;
+        object-fit: cover;
+        mask-image: linear-gradient(104deg, transparent 16%, black 48%);
+      }
+      .scene g[id^="port"] {
+        display: none;
+      }
+      .scene g.active {
+        display: block;
+      }
+      #code {
+        display: inline-block;
+        color: #13365b;
+        background: linear-gradient(
+          115deg,
+          #93edff 75%,
+          #caefff 75% 84%,
+          #93edff 84%
+        );
+        padding: 3px 23px 3px 12px;
+        font: italic 900 14px Arial;
+        letter-spacing: 0.05em;
+        clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+      }
+      h2 {
+        font-size: clamp(23px, 2.05vw, 35px);
+        margin: 6px 0 0;
+        text-shadow: 1px 2px 0 #1c4a89;
+      }
+      .title small {
+        font: italic 900 13px Arial;
+        letter-spacing: 0.14em;
+        background: var(--ice);
+        color: #193253;
+        display: inline-block;
+        padding: 4px 18px;
+        clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+      }
+      .title h1:after {
+        content: "";
+        transform: skew(-15deg);
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 99%;
+        height: 0.18em;
+        background: #168eee;
+        margin: 0;
+        z-index: -1;
+        box-shadow:
+          0.22em 0 #b4f5ff,
+          0.38em 0 #ffacd5;
+      }
+      .title h1 em {
+        font: italic 900 0.7em Arial;
+        color: var(--ice);
+        margin-right: 0.18em;
+        letter-spacing: -0.05em;
+      }
+      .stop:hover:not(:disabled) {
+        filter: brightness(1.13);
+      }
+      .stop[aria-pressed="true"] strong:before {
+        box-shadow:
+          0 3px #c766a2,
+          0 0 24px #ff80b266;
+      }
+      .stop[aria-pressed="true"] span {
+        background: #492e60;
+        color: white;
+      }
+      .stop[aria-pressed="true"]:after {
+        content: "";
+        position: absolute;
+        left: 12px;
+        top: -10px;
+        background: var(--pink);
+        width: 19px;
+        height: 10px;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+      }
+      .origin:before {
+        content: "✦";
+        color: var(--ice);
+        margin-right: 6px;
+      }
+      #launch:active:not(:disabled) {
+        box-shadow: 0 2px #db709b;
+      }
+      #reset span {
+        display: block;
+        transform: skew(9deg);
       }
       @media (max-width: 1150px) {
         .map {
@@ -422,20 +528,20 @@
         aside {
           margin-left: 0;
           width: 29%;
-          padding: 22px;
+          --pad: 20px;
         }
         .stop {
-          gap: 6px;
           font-size: 14px;
         }
-        .stop:last-child span {
-          font-size: 14px;
+        .stop span {
+          font-size: 13px;
+          padding-right: 11px;
         }
         #stage {
           min-height: 610px;
         }
         .title {
-          top: 0;
+          top: 3%;
         }
         .map {
           margin-top: 64px;
@@ -464,8 +570,12 @@
           align-items: center;
           gap: 12px 24px;
         }
-        aside .line,
-        h2,
+        .destination {
+          margin: -10px 0 0;
+          border-radius: 4px;
+          padding: 16px;
+        }
+        .destination,
         #description {
           grid-column: 1;
         }
@@ -479,10 +589,10 @@
           margin: 0;
         }
         .payload {
-          grid-row: 1/3;
+          grid-row: 1;
         }
         .stats {
-          grid-row: 3;
+          grid-row: 2;
         }
         #launch {
           grid-column: 1/-1;
@@ -532,18 +642,30 @@
         .stop strong {
           width: 31px;
           height: 31px;
-          font-size: 12px;
+          font-size: 16px;
         }
         .stop small {
           display: none;
         }
+        .stop[aria-pressed="true"]:after {
+          left: calc(50% - 8px);
+          width: 16px;
+        }
         .stop span {
-          font-size: 12px !important;
+          margin: 0;
+          padding: 3px 6px;
+          clip-path: none;
+          border-radius: 2px;
+          font-size: 12px;
         }
         .origin {
           font-size: 10px;
           padding: 3px 6px;
           top: 62%;
+        }
+        .destination {
+          margin: -16px -20px 13px;
+          padding: 14px 20px;
         }
         aside {
           display: block;
@@ -611,13 +733,13 @@
             /></svg
           >星港速递<small>NIGHT COURIER</small>
         </div>
-        <div class="badge">模拟航班　/　N–07</div>
+        <div class="badge">模拟航班　/　夜航</div>
       </header>
       <div id="stage">
         <div class="title">
-          <small>ORBITAL NETWORK</small>
-          <h1>夜间航线</h1>
-          <p>在星图上选择收件站，派送今晚的物资。</p>
+          <small>AFTER SCHOOL　/　社团委托</small>
+          <h1><em>07</em>夜间航线</h1>
+          <p>选择收件站，送出今晚的社团物资。</p>
         </div>
         <div class="map" id="map">
           <svg
@@ -729,10 +851,135 @@
           <div class="origin">中央星港</div>
         </div>
         <aside>
-          <div class="line">
-            <small>收件站　/　PORT</small><span id="code"></span>
+          <div class="destination">
+            <svg
+              class="scene"
+              preserveAspectRatio="xMaxYMid slice"
+              viewBox="0 0 210 130"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="dusk" x2="0" y2="1">
+                  <stop stop-color="#205ecb" />
+                  <stop offset=".6" stop-color="#69ceff" />
+                  <stop offset="1" stop-color="#ffd6f5" />
+                </linearGradient>
+                <pattern
+                  id="lights"
+                  patternUnits="userSpaceOnUse"
+                  width="12"
+                  height="10"
+                >
+                  <path fill="#8cdfff" d="M2 3H9V6H2Z" />
+                </pattern>
+              </defs>
+              <path fill="url(#dusk)" d="M44 0H210V130H0Z" />
+              <path
+                fill="#daffff"
+                d="M18 88L204 12 149 40ZM42 85L184 34 164 44Z"
+              />
+              <path fill="#bde6ff" d="M46 91L96 80H150L127 88H210V95H47Z" />
+              <path
+                fill="#4676b8"
+                d="M8 117H60V94H77V103H83V78H106V119H136V106H168V87H179V96H193V76H210V130H8Z"
+              />
+              <path
+                fill="url(#lights)"
+                d="M85 84H104V118H85ZM196 79H210V122H196Z"
+              />
+              <g id="port-A">
+                <path d="M80 87H178V117H80Z" fill="#eefbff" />
+                <path
+                  d="M142 88H178V119H142ZM80 95H135V103H80Z"
+                  fill="#487cca"
+                />
+                <path fill="#d6ffff" d="M116 85L140 28H156L174 85Z" />
+                <path fill="#3572b7" d="M147 85L150 28H156L174 85Z" />
+                <path
+                  fill="#235389"
+                  d="M129 19L148 8 168 19V22H129ZM129 35H168V42H129Z"
+                />
+                <path fill="#fff1ae" d="M136 22H161V35H136Z" />
+                <path d="M32 111H210V130H32Z" fill="#2369b6" />
+                <path
+                  d="M97 115H172L115 118ZM130 124H199L167 127Z"
+                  fill="#77edff"
+                />
+              </g>
+              <g id="port-B">
+                <path d="M90 110V78A47 47 0 0 1 184 78V110Z" fill="#e3f9ff" />
+                <path
+                  fill="#81bdea"
+                  d="M128 32Q158 43 150 79H185Q182 31 128 32"
+                />
+                <path
+                  fill="#235f9b"
+                  d="M89 76H186V84H89ZM146 84H183V116H146Z"
+                />
+                <path
+                  d="M115 71Q118 51 140 32Q156 35 159 38L132 71Z"
+                  fill="#154378"
+                />
+                <g transform="translate(133 56) rotate(-34)">
+                  <path d="M-7-8H54V9H-7Z" fill="white" />
+                  <path d="M-7 3H54V9H-7Z" fill="#79b4e4" />
+                  <path d="M39-12H58V13H39Z" fill="#2b6296" />
+                  <path d="M47-12V13" stroke="#7be3ff" stroke-width="4" />
+                </g>
+                <path fill="#58a8ea" d="M98 90H140V100H98Z" />
+                <path fill="#9ef6ff" d="M153 90H180V100H153Z" />
+                <path d="M78 108H191V120H78Z" fill="#284d84" />
+              </g>
+              <g id="port-C" fill="none" stroke="#d8fbff" stroke-width="4">
+                <path
+                  d="M108 117L144 24L181 117M144 8V46M121 60H167M118 85H170M125 60L167 85 108 117M160 60L118 85 181 117"
+                />
+                <path
+                  d="M91 22Q63 54 106 87L137 54Z"
+                  fill="#d6f8ff"
+                  stroke="#72bafb"
+                />
+                <path d="M94 23L137 54M115 39L128 17" stroke="#1b5a91" />
+                <circle
+                  cx="144"
+                  cy="10"
+                  r="5"
+                  fill="#ff93c5"
+                  stroke="white"
+                  stroke-width="2"
+                />
+              </g>
+              <g id="port-D">
+                <path d="M74 117V86Q119 9 193 82V120Z" fill="#68c5e4" />
+                <path
+                  d="M92 116V86Q119 9 179 82V120M134 48V119M78 82H196M98 61H169M74 117V86Q128 9 193 82V120Z"
+                  fill="none"
+                  stroke="#efffff"
+                  stroke-width="4"
+                />
+                <path
+                  d="M69 119Q87 77 117 115Q129 69 164 108Q177 61 215 96V122Z"
+                  fill="#1c899d"
+                />
+                <path
+                  d="M162 88Q153 54 195 44Q191 82 162 88M145 111Q107 99 105 70Q150 80 145 111"
+                  fill="#52e3cf"
+                />
+              </g>
+              <path d="M0 117H210V130H0Z" fill="#21497b" />
+              <path
+                d="M68 112H210M94 109V122M198 109V122"
+                stroke="#4f95da"
+                stroke-width="3"
+              />
+              <path
+                fill="white"
+                d="M93 15l2 9 8 2-8 2-2 9-2-9-8-2 8-2zM191 51l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"
+              />
+            </svg>
+            <div class="line"><small id="code"></small></div>
+            <h2 id="station"></h2>
           </div>
-          <h2 id="station"></h2>
           <p id="description"></p>
           <div class="payload">
             <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -757,7 +1004,7 @@
           <div class="progress" id="bars" aria-hidden="true"></div>
           <span role="status" id="message"></span>
         </div>
-        <button id="reset">↻　重置模拟</button>
+        <button id="reset"><span>↻　重置模拟</span></button>
       </footer>
     </main>
     <script>
@@ -772,7 +1019,7 @@
           "水质采样瓶 × 12",
           420,
           18,
-          "海面观测组准备采集夜间潮汐样本。",
+          "海洋研究部今晚要在退潮前完成采样。",
         ],
         [
           "B",
@@ -782,7 +1029,7 @@
           "光谱滤镜 × 3",
           680,
           26,
-          "流星雨即将抵达，观测组正在校准望远镜。",
+          "流星雨就要来了，天文部正在校准望远镜。",
         ],
         [
           "C",
@@ -792,7 +1039,7 @@
           "备用电池 × 6",
           840,
           35,
-          "通信组要在下一轮信号中继前换好电池。",
+          "广播部想赶在晚间节目开始前换好电池。",
         ],
         [
           "D",
@@ -802,7 +1049,7 @@
           "月见草种子 × 8",
           530,
           22,
-          "温室的夜间花圃刚刚腾出一排育苗盘。",
+          "园艺部的夜间花圃刚腾出一排育苗盘。",
         ],
       ];
       let seed = 8642;
@@ -865,6 +1112,11 @@
           const active = i === selected,
             arrived = done.has(i);
           b.disabled = !!flight;
+          b.setAttribute(
+            "aria-label",
+            ports[i][1] +
+              (arrived ? "，已送达" : active ? "，已选航线" : "，可派送"),
+          );
           b.setAttribute("aria-pressed", active);
           b.querySelector("strong").textContent = arrived ? "✓" : ports[i][0];
           b.querySelector("small").textContent = arrived
@@ -876,10 +1128,13 @@
             "stroke",
             active ? "#ff9cd6" : arrived ? "#6de6ff" : "#b4d8ff70",
           );
-          path.setAttribute("stroke-width", active ? 3 : 1.7);
+          path.setAttribute("stroke-width", active ? 4 : 1.7);
           path.setAttribute("stroke-dasharray", active ? "none" : "6 7");
         }
-        $("code").textContent = "0" + (selected + 1) + " / " + id;
+        $("code").textContent = "PORT  0" + (selected + 1) + " / " + id;
+        document
+          .querySelectorAll(".scene g[id]")
+          .forEach((g) => g.classList.toggle("active", g.id === "port-" + id));
         $("station").textContent = name;
         $("cargo").textContent = cargo;
         $("length").textContent = distance;

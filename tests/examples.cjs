@@ -93,6 +93,10 @@ async function check() {
         }
       }
       if (file === "orbit") {
+        assert.equal(
+          await page.locator(".scene .active").getAttribute("id"),
+          "port-B",
+        );
         await page.click("#launch");
         await page.locator('#parcel[visibility="visible"]').waitFor();
         await page.click("#reset");
@@ -106,6 +110,13 @@ async function check() {
         await page.setViewportSize({ width: 390, height: 844 });
         for (let i = 0; i < 4; i++) {
           await page.locator(".stop").nth(i).click();
+          const scene = page.locator(".scene .active");
+          assert.equal(await scene.getAttribute("id"), "port-" + "ABCD"[i]);
+          assert.ok(await scene.isVisible());
+          assert.equal(
+            await page.locator("#station").innerText(),
+            ["潮汐研究站", "北弦天文台", "白石中继塔", "南环植物园"][i],
+          );
           await page.click("#launch");
           assert.equal(await page.locator("#launch").isDisabled(), true);
           assert.ok(
