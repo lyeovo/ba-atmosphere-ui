@@ -1,14 +1,16 @@
 # BA Atmosphere UI
 
-一套受《蔚蓝档案》启发的前端设计指南、CSS 组件和 Codex 技能。用同一个“晴空观测站”页面比较晴昼、星夜、流彩和实色面板，观察背景、文字与操作控件如何分层。
+一套受《蔚蓝档案》启发的前端设计指南、CSS 组件和 Codex 技能。根据每个页面的任务安排内容，用蓝白色面、局部几何和清晰的操作反馈保持风格一致。可单独采用设计方法、组件样式或完整技能。
 
 An unofficial Blue Archive–inspired UI study with reusable CSS, an offline day/night demo, and a Codex skill. Built and maintained by [lyeovo](https://github.com/lyeovo) with assistance from OpenAI Codex. [MIT](LICENSE) · [Credits](CREDITS.md)
 
 [下载源码 ZIP](https://github.com/lyeovo/ba-atmosphere-ui/archive/refs/heads/main.zip) · [设计指南](docs/design.md) · [Codex 安装](docs/codex.md) · [项目来源与分工](CREDITS.md)
 
-| 晴昼 · 青蓝选中面与明黄主操作 | 星夜 · 靛紫天空与局部流彩 |
-| --- | --- |
-| ![晴昼的任务列表与海岸城市场景](docs/day.png) | ![星夜流彩模式下的任务列表与控制栏](docs/night.png) |
+## 从哪里开始
+
+- **设计新页面**　从[任务和布局](docs/design.md#把规则迁移到新内容)开始，先决定主操作、阅读顺序和窄屏取舍。正文、表单和数据表也能使用这套视觉语言。
+- **接入现有项目**　阅读[局部组件用法](#接入现有项目)，只引入所需的 CSS 或指针反馈，沿用原有数据和导航。
+- **使用 Codex**　按[安装指南](docs/codex.md)安装技能或插件。改造时可直接说明要保留的业务行为和布局限制。
 
 ## 三种构图实验
 
@@ -19,9 +21,13 @@ An unofficial Blue Archive–inspired UI study with reusable CSS, an offline day
 | ![响应曲线和参数台](docs/control.png) | ![活动海报与集合票](docs/club.png) | ![夜间星图和派送单](docs/orbit.png) |
 | 固定曲线后改变阻尼与频率 | 选择示例场次，导出本地 PNG 票根 | 从航图选择站点，模拟派送和重置 |
 
-设计方法见[从任务决定构图](docs/design.md)。三个案例都使用独立排布，场次、航程和物资均为演示数据。实验室计算标准二阶系统的单位阶跃响应，图像展示前 8 秒，指标按理论公式计算。
+三个案例各自独立，场次、航程和物资均为演示数据。实验室计算标准二阶系统的单位阶跃响应，图像展示前 8 秒，指标按理论公式计算。星港的品牌和状态分开布局，取舍过程见[顶栏与场景](docs/design.md#顶栏要承担什么)。
 
-## 先看效果
+## 晴空观测站 · 比较主题与材质
+
+| 晴昼 · 青蓝选中面与明黄主操作 | 星夜 · 靛紫天空与局部流彩 |
+| --- | --- |
+| ![晴昼的任务列表与海岸城市场景](docs/day.png) | ![星夜流彩模式下的任务列表与控制栏](docs/night.png) |
 
 下载 ZIP 并完整解压，或运行以下命令获取源码。
 
@@ -55,15 +61,15 @@ cd ba-atmosphere-ui
 
 ```html
 <link rel="stylesheet" href="assets/atmosphere.css">
-<div id="observatory" class="ba-theme">
+<div id="preferences" class="ba-theme">
   <button type="button" id="theme" class="ba-tile primary faceted layered"
           aria-pressed="false">星夜</button>
-  <div class="panel">
+  <div class="ba-panel">
     <span class="ba-tile is-current faceted layered">当前项</span>
   </div>
 </div>
 <script>
-  const root = document.querySelector("#observatory");
+  const root = document.querySelector("#preferences");
   const toggle = root.querySelector("#theme");
   toggle.addEventListener("click", () => {
     const night = root.classList.toggle("night");
@@ -77,11 +83,17 @@ cd ba-atmosphere-ui
 | `.ba-theme` | 基础主题容器。默认晴昼，在同一节点添加 `.night` 或 `.prism` |
 | `.ba-tile.primary` | 主操作。普通命令无需 `aria-pressed`，切换按钮由宿主同步状态 |
 | `.ba-tile.is-current` | 只读状态标记。实际选择操作由外层按钮或其他语义控件负责 |
-| `.slice` | 仅色面斜切 10°，文字正立。在 `.panel` 内自动恢复圆角 |
+| `.slice` | 仅色面斜切 10°，文字正立。在 `.ba-panel` 内自动恢复圆角，兼容旧版 `.panel` |
 | `.faceted` | 添加斜向光片与角落三角。长标签应检查光片位置 |
 | `.layered` | 增加 3px 色底和短投影，按下时收起 |
 
 容器布局、内容颜色和状态由宿主控制。可使用 `color: var(--ink)` 与 `background: var(--solid)` 设置局部前景和实色面板。示例专用的 [study.css](assets/study.css) 和 [study.js](assets/study.js) 包含整页布局、场景和示例状态，不宜直接全局载入。
+
+### 从 1.0 升级
+
+- 晴昼主操作改用 `#FFDC21` 和 `#FFBD20`。若需延续原色，在组件样式之后为局部容器设置 `.ba-theme:not(.night) { --primary-face: #ffe555; --primary-foot: #ffca38; }`。
+- 嵌套的 `.ba-theme` 独立决定配色。需要星夜流彩时，在该节点同时设置 `night prism`。在局部容器内，`.ba-panel` 仅控制斜切约束，布局由项目定义。
+- 焦点和禁用样式只作用于 `button.ba-tile`。若原有列表按钮仅包含只读标记，请为外层按钮保留可见的键盘焦点。
 
 ### 可选的指针反馈
 
@@ -99,7 +111,7 @@ cd ba-atmosphere-ui
 
 | 范围 | 当前情况 |
 | --- | --- |
-| 视觉设计 | 海岸都市场景、昼夜主题、流彩与实色切换、响应式布局、静态 SVG 图标 |
+| 视觉设计 | 观测站主题对照、交互曲线、社团海报与票根、星图与四个站点插画 |
 | 可复用实现 | 状态标记、按钮样式、几何受光、可选指针反馈 |
 | 设计与开发工具 | 艺术指导、对照实验、技能说明、本地插件打包、浏览器回归测试 |
 | 仅有设计建议 | 临水教室等额外场景、动态图标。未包含 Live2D 播放器、完整业务后端或原生桌面组件库 |
@@ -114,7 +126,7 @@ node tests/check.cjs
 node tests/examples.cjs
 ```
 
-[测试脚本](https://github.com/lyeovo/ba-atmosphere-ui/blob/main/tests/check.cjs)覆盖 320、390、560、561、768、851 和 1440 像素宽度，组合昼夜、实色和流彩共 56 种布局，另检查键盘、按钮按压、减少动效和粒子清理。可用环境变量 `BROWSER_CHANNEL=msedge` 指定本机 Edge。窄屏采用浏览器视口测试，未做全机型或完整无障碍认证。
+[主题与接入测试](https://github.com/lyeovo/ba-atmosphere-ui/blob/main/tests/check.cjs)覆盖 56 种主题布局组合，另检查键盘、按压、减少动效、粒子清理、宿主按钮和嵌套主题。[案例测试](https://github.com/lyeovo/ba-atmosphere-ui/blob/main/tests/examples.cjs)以 16 种宽度检查索引和三个页面，验证曲线对比、PNG 导出、站点切换、派送与重置。可用环境变量 `BROWSER_CHANNEL=msedge` 指定本机 Edge。窄屏采用浏览器视口测试，未做全机型或完整无障碍认证。
 
 ## 来源、分工与许可
 

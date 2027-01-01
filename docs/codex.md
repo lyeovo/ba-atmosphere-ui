@@ -44,7 +44,7 @@ codex plugin list --marketplace ba-design
 
 ## 在新会话中试用
 
-- **新建**　用 `$ba-atmosphere-ui:ba-atmosphere` 设计一个任务看板，提供晴昼和星夜，保留一个主操作。
+- **新建**　用 `$ba-atmosphere-ui:ba-atmosphere` 设计课程目录。学生最常做的是继续上次的练习，其次是查找某一章。根据这两个操作决定构图，使用真实课程数据。
 - **改造**　用 `$ba-atmosphere-ui:ba-atmosphere` 改造设置页，保留原表单、路由和保存逻辑，检查键盘焦点。
 - **评审**　用 `$ba-atmosphere-ui:ba-atmosphere` 评审当前界面的层次、文字对比和手机布局，只输出建议。
 
@@ -54,6 +54,7 @@ codex plugin list --marketplace ba-design
 
 ```sh
 node tests/check.cjs "/path/to/marketplace/plugins/ba-atmosphere-ui/skills/ba-atmosphere/index.html"
+node tests/examples.cjs "/path/to/marketplace/plugins/ba-atmosphere-ui/skills/ba-atmosphere"
 ```
 
 卸载插件使用 `codex plugin remove ba-atmosphere-ui@ba-design`。仅当确认同一来源下的其他插件也不再需要时，再使用 `codex plugin marketplace remove ba-design`。如果只安装了独立技能，请在技能目录中管理该副本。
