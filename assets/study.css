@@ -1,0 +1,304 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px "Microsoft YaHei",
+    sans-serif;
+  color: var(--ink);
+  background: var(--sea);
+}
+main {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#view,
+.wash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+}
+.wash {
+  z-index: -2;
+  background: linear-gradient(
+    105deg,
+    rgb(var(--surface) / 0.97) 1%,
+    rgb(var(--surface) / 0.74) 29%,
+    transparent 68%
+  );
+}
+header,
+footer,
+.row,
+.lead,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header,
+footer {
+  justify-content: space-between;
+  padding: 0 6vw;
+}
+header {
+  height: 76px;
+  background: rgb(var(--surface) / 0.54);
+  backdrop-filter: blur(14px);
+}
+header strong {
+  font-size: 21px;
+  letter-spacing: 0.04em;
+}
+/* 斜向构图只用于独立标识、标题引导和场景。嵌套控件与文字遵循正交网格。 */
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 29px;
+  transform: skew(-16deg);
+  background: #148adb;
+  color: white;
+  box-shadow: 5px -4px #75e0fc;
+  font: italic 900 24px Arial;
+}
+.night .logo {
+  background: #384a90;
+  color: #e4f7ff;
+  box-shadow: 5px -4px #8f7ce2;
+}
+.night .tag {
+  background: #292956;
+  border-color: #af95ff;
+  color: #ede7ff;
+}
+small,
+.num {
+  font:
+    700 11px/1.5 Consolas,
+    monospace;
+  letter-spacing: 0.14em;
+}
+section {
+  margin: auto 0;
+  padding: 54px 0 64px 8vw;
+  width: min(740px, 62vw);
+}
+.tag {
+  display: inline-block;
+  transform: skew(-16deg);
+  border-left: 5px solid #59deff;
+  padding: 5px 17px;
+  background: #1b4369;
+  color: white;
+}
+.tag small {
+  display: block;
+  transform: skew(16deg);
+}
+h1 {
+  font-size: clamp(42px, 5.2vw, 85px);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  margin: 20px 0 16px;
+  font-weight: 900;
+}
+p {
+  margin: 0 0 32px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.panel {
+  background: rgb(var(--surface) / 0.67);
+  padding: 9px;
+  border-radius: 9px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 14px 36px #10336214;
+}
+.solid header,
+.solid .panel,
+.solid footer {
+  background: var(--solid);
+  backdrop-filter: none;
+}
+button {
+  background: transparent;
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+.row {
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  padding: 18px 22px;
+  min-height: 77px;
+  position: relative;
+  border-radius: var(--radius);
+}
+
+.row[aria-pressed="true"] {
+  background: var(--active);
+  box-shadow: 0 3px 9px #132f5014;
+}
+.row[aria-pressed="true"]:before {
+  content: "";
+  position: absolute;
+  inset: 16px auto 16px 4px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.num {
+  font-size: 17px;
+  color: var(--dim);
+}
+.row b {
+  font-size: 18px;
+  flex: 1;
+}
+.row i {
+  font: normal 13px "Microsoft YaHei";
+  color: var(--dim);
+}
+.row .ba-tile {
+  width: 86px;
+  color: var(--dim);
+  font-weight: 500;
+}
+.row .ba-tile.is-current {
+  font-weight: 700;
+}
+.row[aria-pressed="false"]:hover {
+  background: var(--hover);
+}
+footer {
+  background: rgb(var(--surface) / 0.86);
+  backdrop-filter: blur(17px);
+  padding-block: 16px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.tools {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#note {
+  font-size: 14px;
+  color: var(--dim);
+}
+.night .clouds {
+  opacity: 0.085;
+}
+.night .panel {
+  box-shadow: 0 14px 40px #05092040;
+}
+.stars {
+  opacity: 0;
+}
+.night .stars {
+  opacity: 1;
+}
+.glint {
+  display: none;
+}
+.prism .glint {
+  display: block;
+}
+.prism .row[aria-pressed="true"] {
+  background: var(--active);
+}
+.prism .row[aria-pressed="true"]:before {
+  background: linear-gradient(#35dfff, #b482ff, #ff8cce);
+}
+@media (max-width: 850px) {
+  section {
+    width: 94%;
+    padding: 56px 0 48px 6vw;
+  }
+  .lead small,
+  header > small,
+  .row i {
+    display: none;
+  }
+  header {
+    height: 62px;
+  }
+  h1 {
+    font-size: clamp(36px, 7vw, 52px);
+  }
+  .row {
+    padding: 14px;
+    gap: 10px;
+    min-height: 66px;
+  }
+  .row b {
+    font-size: 16px;
+  }
+  .row .ba-tile {
+    width: 64px;
+    padding: 0 4px;
+  }
+  .row .num {
+    font-size: 13px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .wash {
+    background: linear-gradient(
+      100deg,
+      rgb(var(--surface) / 0.96),
+      rgb(var(--surface) / 0.79) 49%,
+      transparent 94%
+    );
+  }
+  p {
+    max-width: 100%;
+    font-size: 14px;
+  }
+  #note {
+    font-size: 13px;
+  }
+  footer {
+    padding: 13px 5vw;
+  }
+  .tools .ba-tile {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+}
+@media (max-width: 480px) {
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+  .tools .ba-tile {
+    font-size: 14px;
+  }
+  footer {
+    justify-content: center;
+  }
+  section {
+    padding-block: 36px;
+  }
+}
+@media (max-width: 360px) {
+  .row {
+    gap: 6px;
+    padding: 10px 10px 10px 16px;
+  }
+  .row b {
+    font-size: 14px;
+  }
+}

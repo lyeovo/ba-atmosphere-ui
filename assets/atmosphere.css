@@ -1,0 +1,141 @@
+/* Opt in on a container. Set .night on that same container. */
+.ba-theme {
+  --ink: #17385b;
+  --dim: #405e78;
+  --sky: #54bbfa;
+  --haze: #edfbff;
+  --sea: #55bcea;
+  --far: #93d4f0;
+  --near: #468ec1;
+  --shade: #216098;
+  --light: #effeff;
+  --cloud: #fff;
+  --surface: 248 253 255;
+  --solid: #fff;
+  --active: #fff;
+  --accent: #21afe2;
+  --focus: #006a9c;
+  --chip: #a5e8ff;
+  --chip-ink: #125076;
+  --base: #ffd340;
+  --cool-base: #55bfe9;
+  --violet: #f0eaff;
+  --violet-ink: #53417e;
+  --violet-base: #c991e6;
+  --hover: #ffffff8c;
+  --radius: 5px;
+}
+.ba-theme.night {
+  color-scheme: dark;
+  --ink: #f0f3ff;
+  --dim: #bdc6e5;
+  --sky: #070922;
+  --haze: #7358af;
+  --sea: #081531;
+  --far: #4b427e;
+  --near: #20224f;
+  --shade: #0a1230;
+  --light: #8fdbff;
+  --cloud: #f4bfff;
+  --surface: 13 19 46;
+  --solid: #111934;
+  --active: #222e53;
+  --accent: #7bbfff;
+  --focus: #a9e7ff;
+  --chip: #254b74;
+  --chip-ink: #b8eaff;
+  --base: #ff91c5;
+  --cool-base: #659fda;
+  --violet: #392c59;
+  --violet-ink: #f2d8ff;
+  --violet-base: #af7ec9;
+  --hover: #9fafff18;
+}
+
+.ba-theme .ba-tile {
+  --face: var(--chip);
+  --under: var(--cool-base);
+  --label: var(--chip-ink);
+  --depth: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: 0 16px;
+  min-height: 42px;
+  white-space: nowrap;
+  border: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: none;
+}
+.ba-theme button.ba-tile {
+  cursor: pointer;
+  min-height: 44px;
+}
+.ba-theme .ba-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 var(--depth);
+  z-index: -1;
+  border-radius: var(--radius);
+  background: transparent;
+  pointer-events: none;
+}
+.ba-theme .ba-tile:is([aria-pressed="true"], .is-current) {
+  color: var(--label);
+}
+.ba-theme .ba-tile:is([aria-pressed="true"], .is-current)::before {
+  background: var(--face);
+  box-shadow: 0 var(--depth) var(--under);
+}
+.ba-theme .ba-tile.violet,
+.ba-theme.prism .ba-tile.is-current {
+  --face: var(--violet);
+  --under: var(--violet-base);
+  --label: var(--violet-ink);
+}
+.ba-theme .ba-tile.is-current,
+.ba-theme.prism .ba-tile.is-current,
+.ba-theme .ba-tile.primary {
+  --under: var(--base);
+}
+/* Only standalone signs use an angled face. Never skew the label. */
+.ba-theme .ba-tile.slice::before {
+  transform: skewX(-10deg);
+  border-radius: 1px;
+}
+.ba-theme .panel .ba-tile::before {
+  transform: none;
+  border-radius: var(--radius);
+}
+.ba-theme .ba-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: currentColor;
+}
+.ba-theme button.ba-tile:hover:not([aria-pressed="true"], :disabled)::before {
+  background: var(--hover);
+}
+.ba-theme button.ba-tile:active:not(:disabled)::before {
+  inset: 2px 0 1px;
+  box-shadow: none;
+  background: var(--face);
+}
+.ba-theme button.ba-tile:active:not(:disabled) {
+  color: var(--label);
+}
+.ba-theme button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.ba-theme button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

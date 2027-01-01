@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>晴空观测站 · BA Atmosphere</title>
+  <link rel="stylesheet" href="assets/atmosphere.css" />
+  <link rel="stylesheet" href="assets/study.css" />
+  <body class="ba-theme" data-ba-feedback="trail">
+    <main>
+      <svg
+        id="view"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMaxYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="dusk" x2="0" y2="1">
+            <stop stop-color="#06091f" />
+            <stop offset=".34" stop-color="#18164b" />
+            <stop offset=".68" stop-color="#493086" />
+            <stop offset=".89" stop-color="#a269ba" />
+            <stop offset="1" stop-color="#ffabb9" />
+          </linearGradient>
+          <radialGradient id="nebula">
+            <stop stop-color="#ff9ace" stop-opacity=".52" />
+            <stop offset=".5" stop-color="#d273dc" stop-opacity=".25" />
+            <stop offset="1" stop-color="#c94aca" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="reflection">
+            <stop stop-color="#bd83fa" stop-opacity=".58" />
+            <stop offset="1" stop-color="#8443b3" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="var(--sky)" />
+            <stop offset=".67" stop-color="var(--haze)" />
+            <stop offset=".69" stop-color="var(--far)" />
+            <stop offset="1" stop-color="var(--sea)" />
+          </linearGradient>
+          <linearGradient id="rainbow">
+            <stop stop-color="#6ae7ff" stop-opacity="0" />
+            <stop offset=".45" stop-color="#ae97ff" />
+            <stop offset=".73" stop-color="#ff9bdb" />
+            <stop offset="1" stop-color="#fff6bc" stop-opacity="0" />
+          </linearGradient>
+          <pattern id="win" width="9" height="13" patternUnits="userSpaceOnUse">
+            <path d="M1 2h5v2H1" fill="var(--light)" opacity=".66" />
+          </pattern>
+        </defs>
+        <path fill="url(#sky)" d="M0 0H1440V900H0Z" />
+        <g class="stars">
+          <path fill="url(#dusk)" d="M0 0H1440V610H0Z" />
+          <ellipse
+            fill="url(#nebula)"
+            cx="1260"
+            cy="358"
+            rx="540"
+            ry="160"
+            transform="rotate(-21 1260 358)"
+          />
+          <ellipse
+            fill="url(#reflection)"
+            cx="1190"
+            cy="624"
+            rx="328"
+            ry="173"
+          />
+          <g fill="#ffe0f4">
+            <path
+              id="spark"
+              d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10"
+              transform="translate(1010 153)"
+            />
+            <use href="#spark" x="357" y="34" />
+            <use href="#spark" x="-142" y="138" />
+            <use href="#spark" x="211" y="210" />
+          </g>
+        </g>
+        <g class="stars" id="stars"></g>
+        <g fill="var(--base)">
+          <path d="M1339 103l3 10 8 3-8 3-3 10-3-10-8-3 8-3z" />
+          <path d="M1361 135l5 5-5 5-5-5zM957 257l6-6 6 6-6 6z" />
+        </g>
+        <g class="clouds" fill="var(--cloud)">
+          <path
+            opacity=".54"
+            d="M0 254L1090 89 746 160 1250 108 0 310M1020 354l420-96v36zM336 391l650-108-409 88Z"
+          />
+          <path
+            opacity=".84"
+            d="M744 493q26-35 77-29 4-44 68-38 61-79 128-5 62-10 71 31 65-8 87 22zm430-92q39-56 95-41 39-55 81-50 26-61 90-69v143z"
+          />
+        </g>
+        <g transform="rotate(-15 1130 326)" fill="none" stroke="var(--light)">
+          <ellipse cx="1130" cy="326" rx="310" ry="83" stroke-width="3" />
+          <ellipse
+            cx="1130"
+            cy="326"
+            rx="328"
+            ry="96"
+            stroke-dasharray="234 14 3 12"
+          />
+          <ellipse
+            cx="1130"
+            cy="326"
+            rx="274"
+            ry="69"
+            stroke-width="8"
+            stroke-dasharray="150 644"
+            opacity=".55"
+          />
+          <ellipse
+            class="glint"
+            cx="1130"
+            cy="326"
+            rx="310"
+            ry="83"
+            stroke="url(#rainbow)"
+            stroke-width="14"
+          />
+          <path
+            d="M848 278v42m-21-21h42M1320 380v32m-16-16h32"
+            stroke-width="3"
+          />
+        </g>
+        <g id="city"></g>
+        <path
+          fill="var(--near)"
+          d="M1060 602l16-140h12l8-82h10l16-134 15 134h10l8 82h12l16 140z"
+        />
+        <path
+          fill="var(--light)"
+          d="M1122 170l-3 195-15 26-17 200h20l11-195zM1074 474h90v5h-90z"
+        />
+        <path fill="var(--shade)" d="M1124 302l2 288h34l-13-127h-9z" />
+        <path fill="url(#win)" d="M1102 451h47v140h-47z" />
+        <g id="waves"></g>
+        <g fill="var(--shade)">
+          <path
+            d="M0 786L1440 555v29L0 801zM1215 604l27-5 10 144h-44zm-244 37 21-4 5 125h-32zm-187 27 16-2v117h-16z"
+          />
+          <path stroke="var(--light)" stroke-width="5" d="M0 786L1440 555" />
+        </g>
+        <g transform="translate(950 632) skewY(-9)">
+          <path fill="var(--solid)" d="M0 0q5-26 54-29h312v29Z" />
+          <path stroke="#2dbcf5" stroke-width="5" d="M9-5H365" />
+          <path
+            stroke="var(--near)"
+            stroke-dasharray="16 3 16 8"
+            stroke-width="10"
+            d="M42-18H365"
+          />
+        </g>
+        <path
+          d="M1293 133l-63 60-45-10 130-66-49 94-20-14z"
+          fill="var(--light)"
+        />
+        <path d="M1315 117l-85 76 2 22 14-18z" fill="var(--near)" />
+        <path
+          stroke="var(--light)"
+          d="M1213 201Q1120 260 960 248T699 333"
+          stroke-width="2"
+          fill="none"
+          stroke-dasharray="6 8"
+        />
+      </svg>
+      <div class="wash"></div>
+      <header>
+        <div class="lead">
+          <span class="logo" aria-hidden="true"
+            ><svg
+              viewBox="0 0 32 28"
+              width="29"
+              height="26"
+              fill="currentColor"
+            >
+              <path d="M3 23 14 5h5L9 23zm11 0 6-11 9 11h-6l-3-4-2 4z" />
+              <path
+                fill="var(--base)"
+                d="M25 1l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"
+              /></svg></span
+          ><strong>晴空观测站</strong><small>ATMOSPHERE LAB</small>
+        </div>
+        <small>BA ATMOSPHERE &nbsp; / &nbsp; 01</small>
+      </header>
+      <section>
+        <div class="tag"><small>OBSERVATION &nbsp; / &nbsp; 03</small></div>
+        <h1>今日观测计划</h1>
+        <p>选择一项观测，查看当前任务与记录进度。</p>
+        <div role="group" class="panel" aria-label="观测项目">
+          <button class="row" aria-pressed="true">
+            <span class="num">01</span><b>海岸云层记录</b><i>已记录 6 / 8</i
+            ><span class="ba-tile is-current">当前项</span>
+          </button>
+          <button class="row" aria-pressed="false">
+            <span class="num">02</span><b>城市光谱采样</b><i>已记录 2 / 5</i
+            ><span class="ba-tile">选择</span>
+          </button>
+          <button class="row" aria-pressed="false">
+            <span class="num">03</span><b>轨道星图绘制</b><i>已记录 3 / 6</i
+            ><span class="ba-tile">选择</span>
+          </button>
+        </div>
+      </section>
+      <footer>
+        <div role="group" aria-label="主题与材质" class="tools">
+          <button class="ba-tile primary" id="day" aria-pressed="true">
+            <svg class="ba-icon" aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <path
+                stroke="currentColor"
+                stroke-width="2"
+                d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"
+              /></svg
+            >晴昼</button
+          ><button class="ba-tile primary" id="night" aria-pressed="false">
+            <svg class="ba-icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M13 2A10 10 0 1 0 22 15 8 8 0 0 1 13 2M18 2l1.4 4L23 7.5 19.4 9 18 13l-1.4-4L13 7.5 16.6 6Z"
+              /></svg
+            >星夜</button
+          ><button class="ba-tile violet" id="prism" aria-pressed="false">
+            <svg class="ba-icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M1 19 11 2l3 5-7 12zm8 0 6-10 3 5-3 5zm8 0 2-3 2 3z"
+              /></svg
+            >流彩强调</button
+          ><button class="ba-tile" id="solid" aria-pressed="false">
+            <svg class="ba-icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="m12 2 11 6-11 6L1 8zm-9 10 9 5 9-5 2 2-11 6-11-6z"
+              /></svg
+            >实色面板
+          </button>
+        </div>
+        <div id="note" aria-live="polite">海岸云层记录　·　已记录 6 / 8</div>
+      </footer>
+    </main>
+    <script src="assets/study.js"></script>
+    <script src="assets/feedback.js"></script>
+  </body>
+</html>
