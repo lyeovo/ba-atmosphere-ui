@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ba-atmosphere-ui",
-  "version": "1.1.0-beta.2",
+  "version": "1.1.0",
   "license": "MIT",
   "description": "用 BA Atmosphere UI 设计、改造和评审前端界面，提供晴昼与星夜主题、分层控件和可选的指针反馈。",
   "author": { "name": "lyeovo" },
@@ -12,7 +12,7 @@
       "interface": {
         "displayName": "BA Atmosphere UI · 前端风格",
         "shortDescription": "用晴昼、星夜和几何光片设计 BA 风格界面",
-        "longDescription": "从现有项目的组件出发，区分主操作与选中态，适配桌面和手机。内置昼夜配色、CSS 组件、可选指针动效、离线样例和视觉验收清单。",
+        "longDescription": "按用户任务、内容密度和窄屏阅读顺序确定构图。提供昼夜配色、局部 CSS 组件、可选指针反馈，以及工具、活动和场景交互三种独立案例。",
         "developerName": "lyeovo",
         "category": "Design",
         "capabilities": ["Read", "Write"],
