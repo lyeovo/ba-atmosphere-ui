@@ -24,11 +24,23 @@ async function check() {
     for (const file of ["index", "control", "club", "orbit"]) {
       await open(file);
       for (const width of [
-        320, 390, 590, 768, 810, 811, 940, 941, 1024, 1366, 1440,
+        320, 360, 390, 590, 591, 768, 810, 811, 940, 941, 1024, 1150, 1151,
+        1366, 1440, 1920,
       ]) {
         await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
         const result = await page.evaluate(() => {
           const failures = [];
+          const badge = document.querySelector(".signature");
+          if (badge) {
+            const status = document
+              .querySelector("#flight-state")
+              .getBoundingClientRect();
+            if (
+              status.left <= badge.getBoundingClientRect().right ||
+              status.right > innerWidth
+            )
+              failures.push("overlapping flight status");
+          }
           if (document.documentElement.scrollWidth > innerWidth)
             failures.push("page");
           for (const el of document.querySelectorAll(
@@ -93,13 +105,17 @@ async function check() {
         }
       }
       if (file === "orbit") {
+        const state = page.locator("#flight-note");
+        assert.equal(await state.innerText(), "待命");
         assert.equal(
           await page.locator(".scene .active").getAttribute("id"),
           "port-B",
         );
         await page.click("#launch");
         await page.locator('#parcel[visibility="visible"]').waitFor();
+        assert.equal(await state.innerText(), "飞往 B 站");
         await page.click("#reset");
+        assert.equal(await state.innerText(), "待命");
         assert.match(await page.locator("#count").innerText(), /0 \/ 4/);
         await page.click("#launch");
         await page.waitForFunction(() =>
@@ -124,6 +140,9 @@ async function check() {
           );
         }
         assert.match(await page.locator("#message").innerText(), /全部物资/);
+        assert.equal(await state.innerText(), "任务完成");
+        await page.click("#reset");
+        assert.equal(await state.innerText(), "待命");
       }
       console.log(file + " passed");
     }

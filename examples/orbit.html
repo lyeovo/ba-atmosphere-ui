@@ -88,9 +88,6 @@
         height: 100%;
         z-index: -2;
       }
-      header,
-      .brand,
-      .badge,
       .line,
       .status,
       footer,
@@ -99,53 +96,9 @@
         display: flex;
         align-items: center;
       }
-      header,
       footer,
       .line {
         justify-content: space-between;
-      }
-      header {
-        padding: 15px 5%;
-        gap: 16px;
-        background: linear-gradient(
-          110deg,
-          #21518f 0 14%,
-          #204882 14% 17%,
-          #18376a 17% 28%,
-          #142c55bd 28% 65%,
-          #1e3360ad 65%
-        );
-      }
-      .brand {
-        font-size: 22px;
-        font-weight: 900;
-        gap: 14px;
-      }
-      .brand svg {
-        width: 48px;
-      }
-      .brand small {
-        border-left: 1px solid #7fa4cc66;
-        padding-left: 18px;
-
-        margin-left: 5px;
-        color: #bbd9ff;
-      }
-      .badge {
-        color: var(--ice);
-        font:
-          bold 13px Consolas,
-          monospace;
-        gap: 10px;
-        letter-spacing: 0.09em;
-      }
-      .badge:before {
-        content: "";
-        width: 8px;
-        height: 8px;
-        background: var(--ice);
-        border-radius: 50%;
-        box-shadow: 0 0 11px #53f5ff;
       }
       #stage {
         position: relative;
@@ -158,7 +111,7 @@
       }
       .title {
         position: absolute;
-        top: 4%;
+        top: clamp(28px, 5.3vh, 68px);
         left: 5%;
         z-index: 2;
         pointer-events: none;
@@ -457,14 +410,91 @@
         margin: 6px 0 0;
         text-shadow: 1px 2px 0 #1c4a89;
       }
-      .title small {
-        font: italic 900 13px Arial;
-        letter-spacing: 0.14em;
-        background: var(--ice);
-        color: #193253;
-        display: inline-block;
-        padding: 4px 18px;
+      .signature {
+        background: linear-gradient(
+          110deg,
+          #79dfff 0 62%,
+          #a4edff 62% 68%,
+          #8ce5ff 68%
+        );
+        color: #142e52;
+        display: flex;
+        width: fit-content;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        padding: 3px 20px 3px 14px;
         clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+        margin-bottom: 9px;
+      }
+      .signature svg {
+        width: 29px;
+      }
+      .signature span {
+        font-weight: 700;
+        font-size: 0.87em;
+      }
+      .signature b {
+        opacity: 0.48;
+        transform: skew(-15deg);
+        font-weight: 400;
+      }
+      .flight-state {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        position: absolute;
+        right: 5%;
+        top: clamp(28px, 5.3vh, 68px);
+        margin-top: 5px;
+        letter-spacing: 0.07em;
+        font-size: 13px;
+        font-weight: bold;
+        color: #b1dcff;
+      }
+      .flight-state::before {
+        content: "";
+        background: #79eaff;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        box-shadow: 0 0 9px #35d9fa;
+      }
+      .flight-state[data-flying="true"]::before {
+        background: #ffaddc;
+        box-shadow: 0 0 10px #fc85d0;
+      }
+      @media (max-width: 940px) {
+        .flight-state {
+          top: 26px;
+        }
+      }
+      @media (max-width: 590px) {
+        .signature {
+          font-size: 12px;
+          padding: 3px 14px 3px 10px;
+          gap: 5px;
+        }
+        .signature svg {
+          width: 23px;
+        }
+        .flight-state {
+          font-size: 11px;
+          gap: 6px;
+          margin-top: 3px;
+          letter-spacing: 0;
+        }
+        .flight-state:before {
+          width: 6px;
+          height: 6px;
+        }
+      }
+      @media (max-width: 359px) {
+        .flight-state .prefix {
+          display: none;
+        }
       }
       .title h1:after {
         content: "";
@@ -540,9 +570,6 @@
         #stage {
           min-height: 610px;
         }
-        .title {
-          top: 3%;
-        }
         .map {
           margin-top: 64px;
         }
@@ -555,7 +582,7 @@
         }
         .title {
           position: static;
-          padding: 8px 5%;
+          padding: 26px 5% 8px;
         }
         .map {
           margin: 0;
@@ -597,12 +624,6 @@
         #launch {
           grid-column: 1/-1;
         }
-        .brand small {
-          display: none;
-        }
-        header {
-          padding: 18px 5%;
-        }
         .title p {
           font-size: 13px;
         }
@@ -621,16 +642,6 @@
         .map {
           width: 100%;
           margin: 18px 0 28px;
-        }
-        .brand {
-          font-size: 18px;
-          gap: 8px;
-        }
-        .brand svg {
-          width: 36px;
-        }
-        .badge {
-          font-size: 10px;
         }
         .stop {
           flex-direction: column;
@@ -692,9 +703,6 @@
         h1 {
           font-size: 29px;
         }
-        .title small {
-          font-size: 10px;
-        }
         .progress i {
           width: 22px;
         }
@@ -716,28 +724,30 @@
   <body>
     <main>
       <svg id="stars" aria-hidden="true"></svg>
-      <header>
-        <div class="brand">
-          <svg viewBox="0 0 56 44">
-            <path fill="#80ebff" d="M3 26 49 3 35 39 23 29l-11 8 4-13z" />
-            <path fill="#3467bb" d="M16 24 45 7 23 29l-11 8z" />
-            <ellipse
-              cx="26"
-              cy="23"
-              rx="26"
-              ry="8"
-              transform="rotate(-23 26 23)"
-              fill="none"
-              stroke="white"
-              stroke-width="2"
-            /></svg
-          >星港速递<small>NIGHT COURIER</small>
-        </div>
-        <div class="badge">模拟航班　/　夜航</div>
-      </header>
       <div id="stage">
+        <div class="flight-state" id="flight-state">
+          <span
+            ><span class="prefix">模拟航班　/　</span
+            ><span id="flight-note"></span
+          ></span>
+        </div>
         <div class="title">
-          <small>AFTER SCHOOL　/　社团委托</small>
+          <div class="signature">
+            <svg aria-hidden="true" viewBox="0 0 56 44">
+              <path fill="#183e76" d="M3 26 49 3 35 39 23 29l-11 8 4-13z" />
+              <path fill="#0276cd" d="M16 24 45 7 23 29l-11 8z" />
+              <ellipse
+                cx="26"
+                cy="23"
+                rx="26"
+                ry="8"
+                transform="rotate(-23 26 23)"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2"
+              /></svg
+            >星港速递<b>/</b><span>社团委托</span>
+          </div>
           <h1><em>07</em>夜间航线</h1>
           <p>选择收件站，送出今晚的社团物资。</p>
         </div>
@@ -1108,6 +1118,12 @@
       function render() {
         const [id, name, x, y, cargo, distance, time, description] =
           ports[selected];
+        $("flight-state").dataset.flying = String(!!flight);
+        $("flight-note").textContent = flight
+          ? "飞往 " + id + " 站"
+          : done.size === ports.length
+            ? "任务完成"
+            : "待命";
         for (const [i, { b, path }] of stops.entries()) {
           const active = i === selected,
             arrived = done.has(i);
@@ -1146,7 +1162,7 @@
           : done.has(selected)
             ? "已送达　✓"
             : "确认派送　↗";
-        $("count").textContent = "已送达　" + done.size + " / 4";
+        $("count").textContent = "已送达　" + done.size + " / " + ports.length;
         $("bars").innerHTML = ports
           .map(
             (_, i) => '<i class="' + (i < done.size ? "done" : "") + '"></i>',
@@ -1154,7 +1170,7 @@
           .join("");
         $("message").textContent = flight
           ? "飞往" + name
-          : done.size === 4
+          : done.size === ports.length
             ? "全部物资已签收。"
             : done.has(selected)
               ? name + "已签收，请选择下一站。"
