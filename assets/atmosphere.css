@@ -1,5 +1,6 @@
 /* Opt in on a container. Set .night on that same container. */
 .ba-theme {
+  color-scheme: light;
   --ink: #17385b;
   --dim: #405e78;
   --sky: #54bbfa;
@@ -20,9 +21,9 @@
   --chip-light: #ffffff52;
   --chip-foot: #ffd340;
   --base: #ffd340;
-  --primary-face: #ffe555;
+  --primary-face: #ffdc21;
   --primary-ink: #273e58;
-  --primary-foot: #ffca38;
+  --primary-foot: #ffbd20;
   --primary-light: #fffbd566;
   --violet: #e6deff;
   --violet-ink: #53417e;
@@ -31,6 +32,10 @@
   --lift: 0 4px 7px #163d621a;
   --hover: #ffffff8c;
   --radius: 5px;
+  --ba-current-face: var(--chip);
+  --ba-current-label: var(--chip-ink);
+  --ba-current-glint: var(--chip-light);
+  --ba-current-foot: var(--chip-foot);
 }
 .ba-theme.night {
   color-scheme: dark;
@@ -120,15 +125,26 @@
   background-color: var(--face);
   background-image: var(--facets);
 }
-.ba-theme .ba-tile.violet,
-.ba-theme.prism .ba-tile.is-current {
+/* Resolve the selected palette on the nearest theme, including nested previews. */
+.ba-theme.prism {
+  --ba-current-face: var(--violet);
+  --ba-current-label: var(--violet-ink);
+  --ba-current-glint: var(--violet-light);
+  --ba-current-foot: var(--violet-foot);
+}
+.ba-theme .ba-tile.is-current {
+  --face: var(--ba-current-face);
+  --label: var(--ba-current-label);
+  --glint: var(--ba-current-glint);
+  --foot: var(--ba-current-foot);
+}
+.ba-theme .ba-tile.violet {
   --face: var(--violet);
   --label: var(--violet-ink);
   --glint: var(--violet-light);
   --foot: var(--violet-foot);
 }
-.ba-theme .ba-tile.primary,
-.ba-theme.prism .ba-tile.primary {
+.ba-theme .ba-tile.primary {
   --face: var(--primary-face);
   --label: var(--primary-ink);
   --glint: var(--primary-light);
@@ -167,7 +183,8 @@
   transform: skewX(-10deg);
   border-radius: 1px;
 }
-.ba-theme .panel .ba-tile::before {
+.ba-theme:is(.ba-panel, .panel) .ba-tile::before,
+.ba-theme :is(.ba-panel, .panel) .ba-tile::before {
   transform: none;
   border-radius: var(--radius);
 }
@@ -203,11 +220,11 @@
 .ba-theme button:active:not(:disabled) .ba-tile.layered.is-current {
   padding-block: 2px 1px;
 }
-.ba-theme button:focus-visible {
+.ba-theme button.ba-tile:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
-.ba-theme button:disabled {
+.ba-theme button.ba-tile:disabled {
   opacity: 0.6;
   cursor: default;
 }

@@ -9,6 +9,11 @@ body {
   color: var(--ink);
   background: var(--sea);
 }
+.row:focus-visible,
+.option:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
 main {
   min-height: 100svh;
   display: flex;

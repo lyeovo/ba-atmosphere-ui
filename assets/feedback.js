@@ -1,5 +1,8 @@
 // Optional pointer feedback. No event cancellation, perpetual animation or icon choreography.
 (() => {
+  const installed = Symbol.for("ba-atmosphere-ui.feedback");
+  if (document[installed]) return;
+  document[installed] = true;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(pointer: fine)");
   const particles = new Set();
@@ -63,6 +66,7 @@
     if (
       reduced.matches ||
       !e.isPrimary ||
+      !(e.target instanceof Element) ||
       !Element.prototype.animate ||
       e.target.closest("input,textarea,select,[contenteditable],:disabled")
     )
